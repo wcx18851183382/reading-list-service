@@ -9,7 +9,7 @@ A reading-list service: a Kotlin REST API with a persistence layer, a command-li
 | Member | GitHub account | Responsibilities |
 | --- | --- | --- |
 | Wang Chenxu (lead) | `wcx18851183382` | Repository and implementation: server, client, build, pipelines |
-| Xu Bowen | `xubowen1234` | API contract review, pull request review, performance data |
+| Xu Bowen | `xubowen1234` | API contract (author and reviewer), pull request review, performance data |
 | Zhou Ruibo | `Emr123-vs` | Release verification, documentation and board checks |
 
 Actual participation is recorded in the per-member contribution statements in the final report.
