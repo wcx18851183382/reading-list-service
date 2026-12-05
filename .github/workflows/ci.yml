@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [ "**" ]
+    tags: [ "v*" ]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gate:
+    name: quality-gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Make the wrapper executable
+        run: chmod +x gradlew
+
+      # qualityGate compiles every module, runs the unit tests, runs detekt and
+      # ktlint, and produces the JaCoCo coverage report. The end-to-end suite is
+      # part of the same task, so a single command decides whether this job is
+      # green. The branch protection rule on main uses this job as the required
+      # status check, which is how a failing gate blocks a merge.
+      - name: Run the quality gate
+        run: ./gradlew clean qualityGate --stacktrace
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: '**/build/test-results/**/*.xml'
+          if-no-files-found: ignore
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: '**/build/reports/jacoco/**'
+          if-no-files-found: ignore
+
+      - name: Upload analysis reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analysis-reports
+          path: |
+            **/build/reports/detekt/**
+            **/build/reports/ktlint/**
+            **/build/reports/tests/**
+          if-no-files-found: ignore
