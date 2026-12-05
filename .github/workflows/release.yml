@@ -57,15 +57,27 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          notes=(--generate-notes)
-          if [ -f "docs/release-notes-${GITHUB_REF_NAME}.md" ]; then
-            notes=(--notes-file "docs/release-notes-${GITHUB_REF_NAME}.md")
-          fi
+          # The change history is the body of the release: GitHub builds it from the merged pull
+          # requests and commits that lead to this tag, so the notes come from the history rather
+          # than from a paragraph somebody typed.
           gh release create "$GITHUB_REF_NAME" \
             release/*.jar release/SHA256SUMS.txt \
             --title "Reading List Service ${{ steps.version.outputs.value }}" \
-            "${notes[@]}" \
+            --generate-notes \
             --verify-tag
+
+          # The note kept in the repository explains how to run the two files; it is put in front of
+          # the generated list rather than replacing it.
+          if [ -f "docs/release-notes-${GITHUB_REF_NAME}.md" ]; then
+            {
+              cat "docs/release-notes-${GITHUB_REF_NAME}.md"
+              echo
+              echo "---"
+              echo
+              gh release view "$GITHUB_REF_NAME" --json body -q .body
+            } > /tmp/release-notes.md
+            gh release edit "$GITHUB_REF_NAME" --notes-file /tmp/release-notes.md
+          fi
 
       - name: Keep the test and analysis reports beside the run
         if: always()
