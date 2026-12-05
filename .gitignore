@@ -1,0 +1,21 @@
+**/build/
+**/\.gradle/
+**\.idea/
+**\.vscode/
+**.iml
+**.iws
+**.ipr
+*.class
+.env
+.DS_Store
+data/
+*.log
+submission/
+service/build/libs/*.jar
+client/build/libs/*.jar
+*.zip
+
+# Release and report artefacts produced by the release workflow; never committed
+dist/*.jar
+report.pdf
+report.html
