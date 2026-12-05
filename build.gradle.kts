@@ -79,6 +79,29 @@ subprojects {
 // One command runs everything: compile, unit tests, static analysis, coverage and the end-to-end suite.
 val gateModules = listOf("shared", "service", "client", "integration-tests")
 
+// A module whose test source set is empty makes its test task NO-SOURCE, and a task that never
+// starts cannot fail. The gate would then report green with a whole module unexercised — which is
+// what happened here once, while the end-to-end suite was still being written. This check reads the
+// results afterwards and refuses to pass on a module that produced none.
+val assertEveryModuleRanTests by tasks.registering {
+    group = "verification"
+    description = "Fails when a module in the gate produced no test results at all."
+
+    gateModules.forEach { module -> dependsOn(":$module:test") }
+
+    doLast {
+        val silent =
+            gateModules.filter { module ->
+                val results = layout.projectDirectory.dir("$module/build/test-results/test").asFile
+                results.listFiles().orEmpty().none { it.name.startsWith("TEST-") && it.extension == "xml" }
+            }
+        check(silent.isEmpty()) {
+            "no test results were produced by: ${silent.joinToString(", ")}; " +
+                "an empty test source set must not look like a passing gate."
+        }
+    }
+}
+
 tasks.register("qualityGate") {
     group = "verification"
     description = "Build, test, analyse, measure coverage and run the end-to-end suite."
@@ -88,6 +111,7 @@ tasks.register("qualityGate") {
     dependsOn(gateModules.map { ":$it:ktlintCheck" })
     dependsOn(gateModules.map { ":$it:jacocoTestReport" })
     dependsOn(":integration-tests:test")
+    dependsOn(assertEveryModuleRanTests)
 
     doLast {
         println("qualityGate: all modules built, tested, analysed and covered.")
