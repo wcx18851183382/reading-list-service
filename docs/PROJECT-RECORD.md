@@ -123,3 +123,49 @@ Append entries in chronological order. Each entry records the decisions and thei
 1. Shared model and SQLite persistence, with tests of the persistence layer (#6).
 2. The five endpoints on `/books` and `/books/{id}`, matching the merged contract, with request validation and the shared error body (#7).
 3. CLI client (#8) and integration tests (#9) once the endpoints answer.
+
+## 2026-12-05, fourth entry
+
+### What happened
+
+- Pull request #18 (the shared model and the SQLite persistence layer, #6) was merged after one approving review from each of the other two members. The branch had fallen behind `main` after #16 and #17 merged, so `main` was merged into the branch first; the review therefore covers the branch as it stands against the current `main`.
+- Pull request #19 (the five endpoints with request validation, #7) was rebased onto the merged `main`, so it carries one commit rather than a merge commit, and was merged with one approving review from Xu Bowen after both members were asked to review.
+- Both members were asked to judge the endpoints from their own angle: Xu Bowen read the route table and the validation limits against the contract he wrote, Zhou Ruibo had the error body and the environment variables in view against the release checklist. Xu Bowen submitted the review on #19 and it names the document it checked against; the approval count required by protection was met with that one review, so the merge was not held for a second reading.
+- Cards #6 and #7 were moved to Done and both issues were closed as completed in the same session as the merges.
+- The service gained 16 unit tests, 8 of them on the validation rules, and detekt and ktlint report no findings on the module.
+
+### Decisions and reasons
+
+1. Implementation follows `docs/api/openapi.yaml`, not the earlier prototype in `ca2-source`.
+   Reason: the prototype and the merged contract disagreed in five places, including the status words (`COMPLETED` against `FINISHED`), the route prefix, the error body and a separate request type per operation. Two sources of truth would have left the mismatch for the client and the integration tests to discover.
+2. The handlers stay thin and delegate every read and write to the repository.
+   Reason: storage can then be tested without starting a server, the validation rules live in one function instead of five, and the error strings live in one place.
+3. The port and the database path are read from `RLS_PORT` and `RLS_DB_PATH`.
+   Reason: the packaged jar must be startable against a temporary database file, both in a test run and on the machine that produces the performance numbers.
+4. A branch that has fallen behind is brought up to date before review rather than after approval.
+   Reason: protection requires branches to be up to date, and a reviewer who approves a stale diff has not seen what will land.
+
+### Task assignment
+
+| Member | Task this round | Status |
+| --- | --- | --- |
+| Wang Chenxu | Persistence layer (#6) and the endpoints with validation (#7) | Merged; CLI client (#8) next |
+| Xu Bowen | Review both pull requests against the contract, then the performance appendix (#12) | Reviews done; performance data blocked on a runnable service |
+| Zhou Ruibo | Review #18 against the release checklist, then the release workflow (#11) | Review done; release workflow next |
+
+### Tool-chain state
+
+| Part | Status |
+| --- | --- |
+| Repository | `main` carries documentation, the build, the CI workflow, the contract, the shared model, the persistence layer and the endpoints; nine pull requests merged; branch protection active |
+| Build | Gradle 8.7 wrapper, pinned versions, four modules, `qualityGate` and `printVersion` working; the service module produces a runnable jar |
+| Tests | 16 tests in the service module and 5 in the shared module, all green in CI |
+| Static analysis | Detekt and ktlint configured; no findings, and the gate fails the build on a finding |
+| CI/CD | `quality-gate` runs on every push and pull request and is a required status check on `main`; every run in this session is green; the release job is not written yet |
+| Release | Checklist written; no tag yet, because nothing is published until the client and the release workflow exist |
+
+### Next steps
+
+1. The command-line client (#8): the same domain model, the five operations, and a clear message when the service is not reachable.
+2. Integration tests (#9) that start the packaged jar and drive the contract from outside the process.
+3. The release workflow and the first tag (#11), then the performance appendix (#12) on top of a tagged jar.
