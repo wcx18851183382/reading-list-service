@@ -26,9 +26,10 @@ tag is pushed, and what to do if it turns out not to be.
  
 | Artefact | Where it comes from | Why it is attached |
 | --- | --- | --- |
-| `service-1.0.0.jar` | `./gradlew :service:shadowJar` | The assessor can start the service without a build |
-| `client-1.0.0.jar` | `./gradlew :client:shadowJar` | The client is a deliverable in its own right |
-| `test-results.zip` | CI artefact of the tagged run | Evidence of what passed |
+| `reading-list-service-1.0.0.jar` | `./gradlew :service:shadowJar -PreleaseVersion=1.0.0` | The assessor can start the service without a build |
+| `reading-list-client-1.0.0.jar` | `./gradlew :client:shadowJar -PreleaseVersion=1.0.0` | The client is a deliverable in its own right |
+| `SHA256SUMS.txt` | the release workflow, from the two files above | The reader can check the download before running it |
+| `release-reports` | CI artefact of the tagged run | Evidence of what passed |
  
 ## 4. Release notes
  
@@ -46,8 +47,10 @@ Performed on a machine that has never built this project:
 ```bash
 git clone --branch v1.0.0 https://github.com/wcx18851183382/reading-list-service.git
 cd reading-list-service
+./gradlew printVersion -PreleaseVersion=1.0.0     # must print 1.0.0
 ./gradlew clean qualityGate --no-daemon
-java -jar service/build/libs/service-1.0.0.jar &
+./gradlew :service:shadowJar -PreleaseVersion=1.0.0
+java -jar service/build/libs/reading-list-service-1.0.0.jar &
 ```
  
 Then, against the running service:
