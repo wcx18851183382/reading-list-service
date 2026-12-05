@@ -169,3 +169,51 @@ Append entries in chronological order. Each entry records the decisions and thei
 1. The command-line client (#8): the same domain model, the five operations, and a clear message when the service is not reachable.
 2. Integration tests (#9) that start the packaged jar and drive the contract from outside the process.
 3. The release workflow and the first tag (#11), then the performance appendix (#12) on top of a tagged jar.
+
+## 2026-12-05, fifth entry
+
+### What happened
+
+- Pull request #20, which carries the fourth entry of this record, was merged after an approving review from Xu Bowen; Zhou Ruibo's approval arrived after the merge and stays on the pull request as the second reading.
+- The command-line client (#8) is implemented in pull request #21: five subcommands, the shared model on both sides of the wire, a `--json` mode, and three kinds of failure with their own exit codes. Seventeen unit tests cover the rendering, the status spellings, the failure wording and the transport path.
+- The client was exercised by hand against the packaged jars: the service jar was started on port 18080 with a temporary database, and `add`, `list`, `get`, `update` and `delete` were run in that order. A blank title produced the service's 400 message with exit code 2; after the service was stopped, `list` produced the unreachable message with exit code 3.
+- Card #8 was moved to In Progress while #21 waits for review.
+
+### Meetings and integration sessions
+
+- No formal meeting was held on this date. Coordination happened in the pull request threads: #18 was read by both members, #19 by Xu Bowen, #20 by both, and #21 was requested from both.
+- One integration session was run by the lead on the packaged jars, described above. It is the first time the client and the service were run together outside the build, and it is what showed that the failure paths behave as intended rather than as designed.
+
+### Decisions and reasons
+
+1. The three kinds of failure get three exit codes: 2 for a rejected request, 3 for a service that is not there, 1 for a body the client cannot read.
+   Reason: a script driving the client has to tell "the service is not running" from "the service refused my input", and matching on the message would break as soon as the wording changes.
+2. `--json` prints the service's own body instead of a re-shaped copy.
+   Reason: the client then cannot drift from the contract without the difference showing up in its own output, and another program can read the result without a second schema.
+3. The client is tested against a port nothing listens on rather than against a mock server.
+   Reason: it needs no extra dependency and it exercises the real transport path, which is exactly the part that has to degrade gracefully.
+
+### Task assignment
+
+| Member | Task this round | Status |
+| --- | --- | --- |
+| Wang Chenxu | The command-line client (#8) | In review in #21; integration tests (#9) next |
+| Xu Bowen | Read #21 against the contract | Review requested |
+| Zhou Ruibo | Read #21 against the release checklist | Review requested |
+
+### Tool-chain state
+
+| Part | Status |
+| --- | --- |
+| Repository | `main` carries documentation, the build, the CI workflow, the contract, the shared model, the persistence layer, the endpoints and this record; ten pull requests merged; branch protection active |
+| Build | Gradle 8.7 wrapper, pinned versions, four modules; the service and the client each produce a runnable jar |
+| Tests | 38 tests: 5 in the shared module, 16 in the service module, 17 in the client module |
+| Static analysis | Detekt and ktlint configured; no findings on any module |
+| CI/CD | `quality-gate` runs on every push and pull request and is a required status check on `main`; every run of this date is green; the release job is not written yet |
+| Release | Checklist written; no tag yet, because nothing is published until the release workflow exists |
+
+### Next steps
+
+1. Integration tests (#9): start the packaged jars from the test JVM and drive the five routes from outside the process, with assertions taken from the contract rather than from the implementation.
+2. The release workflow and the first tag (#11), so that the performance numbers are measured on a tagged artefact.
+3. The performance appendix (#12) and the report (#13).
