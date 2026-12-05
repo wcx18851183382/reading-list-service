@@ -17,9 +17,9 @@ Append entries in chronological order. Each entry records the decisions and thei
 
 | Member | Task this round | Status |
 | --- | --- | --- |
-| Wang Chenxu | Create the repository, configure branch protection, open the bootstrap PR | Repository, protection and bootstrap PR done; CI next |
+| Wang Chenxu | Create the repository, configure branch protection, open the bootstrap PR, set up the project board | Repository, protection, bootstrap PR and board done; CI next |
 | Xu Bowen | Review the API contract and approve pull requests | Waiting for the contract PR |
-| Zhou Ruibo | Set up the board and prepare release verification | Board next; release verification later |
+| Zhou Ruibo | Prepare the release checklist and the tagged release | Release checklist next |
 
 ### Tool-chain state
 
@@ -35,7 +35,7 @@ Append entries in chronological order. Each entry records the decisions and thei
 ### Next steps
 
 1. Merge the bootstrap pull request (Gradle wrapper, pinned dependency versions, four empty modules) once it is approved.
-2. Create the stage cards on the board (G0–G7).
+2. Create the task cards on the board (#4–#13), one per deliverable, each with an owner and a status.
 3. Add the CI workflow that runs the quality gate on every push and blocks merges when it fails.
 
 ## 2026-12-05, second entry
@@ -59,9 +59,9 @@ Append entries in chronological order. Each entry records the decisions and thei
 
 | Member | Task this round | Status |
 | --- | --- | --- |
-| Wang Chenxu | CI workflow, then the shared model and the service skeleton | Workflow done in this pull request; service next |
+| Wang Chenxu | CI workflow and the task cards on the board, then the shared model and the service skeleton | Workflow and board done in this pull request; service next |
 | Xu Bowen | Review this workflow, then own the API contract document | Review requested; contract next |
-| Zhou Ruibo | Create the board cards and check the pipeline output | Board next; pipeline check after the first run |
+| Zhou Ruibo | Own the release checklist and the tagged release | Release checklist next |
 
 ### Tool-chain state
 
@@ -77,5 +77,5 @@ Append entries in chronological order. Each entry records the decisions and thei
 ### Next steps
 
 1. Watch the first `quality-gate` run, then add it to `main` as a required status check.
-2. Create the board cards (G0–G7) with owners and status.
+2. Keep the board cards (#4–#13) moving as each task starts and finishes.
 3. Add the shared model and the API contract, then the service with its persistence layer.
