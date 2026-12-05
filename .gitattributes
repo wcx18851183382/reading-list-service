@@ -1,0 +1,9 @@
+* text=auto
+
+# The wrapper script is executed by a shell, so it must keep LF endings even on Windows checkouts.
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+
+*.jar binary
+*.png binary
+*.pdf binary

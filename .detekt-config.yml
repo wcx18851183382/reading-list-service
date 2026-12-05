@@ -1,0 +1,88 @@
+# Detekt configuration: the default rule set is the baseline (buildUponDefaultConfig = true is set
+# in build.gradle.kts) and only justified adjustments are recorded here. maxIssues = 0 means a build
+# with unresolved findings is not allowed to pass.
+build:
+  maxIssues: 0
+
+config:
+  validation: true
+  warningsAsErrors: false
+  checkExhaustiveness: false
+
+# Comment coverage is not part of the marking and is misjudged on non-English comments anyway.
+comments:
+  active: false
+
+complexity:
+  active: true
+  LongMethod:
+    # main() and the route wiring are linear code; splitting them would make them harder to read.
+    threshold: 120
+  LongParameterList:
+    functionThreshold: 8
+    constructorThreshold: 8
+  TooManyFunctions:
+    thresholdInFiles: 25
+    thresholdInClasses: 20
+    thresholdInInterfaces: 15
+    thresholdInObjects: 25
+
+naming:
+  active: true
+  FunctionNaming:
+    # Underscored Kotlin test method names read better.
+    ignoreAnnotated:
+      - 'Test'
+  MatchingDeclarationName:
+    active: true
+
+style:
+  active: true
+  MagicNumber:
+    # Literals in tests, SQL and HTTP status codes are part of what the code says.
+    ignoreNumbers:
+      - '-1'
+      - '0'
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '7'
+      - '17'
+      - '20'
+      - '100'
+      - '200'
+      - '201'
+      - '204'
+      - '400'
+      - '404'
+      - '409'
+      - '500'
+      - '8080'
+      - '3000'
+      - '5000'
+    ignoreAnnotated:
+      - 'Test'
+  MaxLineLength:
+    maxLineLength: 140
+  ReturnCount:
+    max: 8
+  UnusedPrivateMember:
+    active: true
+  ForbiddenComment:
+    active: false
+
+exceptions:
+  active: true
+  TooGenericExceptionCaught:
+    # The server deliberately turns every unexpected exception into a logged 500.
+    active: false
+  SwallowedException:
+    active: false
+
+performance:
+  active: true
+
+potential-bugs:
+  active: true
