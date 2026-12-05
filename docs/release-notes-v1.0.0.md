@@ -50,8 +50,8 @@ that flag stdout carries JSON and nothing else.
 
 - `./gradlew clean qualityGate` on the tagged commit, the same gate the pull requests had to pass:
   compile, unit tests, detekt, ktlint, JaCoCo coverage and the end-to-end suite.
-- 55 tests across the four modules: 5 for the shared model, 16 for the service, 17 for the client,
-  17 for the end-to-end and contract suites.
+- 57 tests across the four modules: 5 for the shared model, 16 for the service, 17 for the client,
+  19 for the end-to-end and contract suites.
 - The end-to-end suite runs the two released JARs in separate processes: it drives the five
   commands, checks the three failure exit codes, and restarts the service to show the list is still
   there.
