@@ -79,3 +79,47 @@ Append entries in chronological order. Each entry records the decisions and thei
 1. Watch the first `quality-gate` run, then add it to `main` as a required status check.
 2. Keep the board cards (#4–#13) moving as each task starts and finishes.
 3. Add the shared model and the API contract, then the service with its persistence layer.
+
+## 2026-12-05, third entry
+
+### What happened
+
+- The project board was created and populated with cards #4–#13, one per deliverable, each with an owner and a status column.
+- Pull request #14 (the OpenAPI contract, Xu Bowen) was merged after an approving review by the lead. The file is `docs/api/openapi.yaml`, 199 lines, documentation only.
+- Pull request #16 (the release checklist, Zhou Ruibo) was merged after an approving review by the lead. The branch was first updated from `main` with the "Update branch" button, so the merge commit and the review are both visible in the history.
+- Pull request #15 corrected this record: it had credited the board to the wrong member and used card identifiers that do not exist. It was merged after one approving review from each of the other two members.
+- The two approving reviews on #15 were worded identically. Both reviewers were asked to write their own wording from now on, so the review history shows two separate readings rather than one sentence copied twice.
+
+### Decisions and reasons
+
+1. The contract is merged before any service code is written.
+   Reason: the service, the client and the integration tests are three separate pieces of work; with the field names and status codes already agreed and reviewed, a mismatch shows up as a failing test instead of as a discussion at the end.
+2. The release checklist is merged before the first tag exists.
+   Reason: the checks are cheap while the release is still hypothetical and expensive once a tag is public and wrong.
+3. Cards are referred to by their issue numbers in this record, and a card that is finished is moved to Done the same day.
+   Reason: the board is read as evidence of how the work moved, so a card that stays in Todo after its pull request merged makes the record disagree with the history.
+
+### Task assignment
+
+| Member | Task this round | Status |
+| --- | --- | --- |
+| Wang Chenxu | Shared model and persistence layer (#6), then the five endpoints (#7) | Starting |
+| Xu Bowen | Performance data (#12) once the service runs | Contract merged; waiting on the service |
+| Zhou Ruibo | Release pipeline and the tagged release (#11), together with the lead | Checklist merged; waiting on the release workflow |
+
+### Tool-chain state
+
+| Part | Status |
+| --- | --- |
+| Repository | `main` carries documentation, the build, the CI workflow, the API contract and the release checklist; four pull requests merged; branch protection active |
+| Build | Gradle 8.7 wrapper, pinned versions, four modules, `qualityGate` and `printVersion` tasks working locally |
+| Tests | None yet; the gate reports NO-SOURCE for empty modules |
+| Static analysis | Detekt and ktlint configured, no findings |
+| CI/CD | `quality-gate` runs on every push and pull request and is a required status check on `main`; the latest runs are green; the release job is not written yet |
+| Release | Checklist written; no tag yet, and nothing to tag until the service runs |
+
+### Next steps
+
+1. Shared model and SQLite persistence, with tests of the persistence layer (#6).
+2. The five endpoints on `/books` and `/books/{id}`, matching the merged contract, with request validation and the shared error body (#7).
+3. CLI client (#8) and integration tests (#9) once the endpoints answer.
