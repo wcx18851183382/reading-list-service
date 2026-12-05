@@ -1,0 +1,199 @@
+openapi: 3.0.3
+info:
+  title: Reading List Service API
+  version: 1.0.0
+  description: |
+    HTTP interface for the reading list service. Requests and responses are JSON.
+    The service keeps a single reading list, so there is no user or account model
+    in this version.
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+tags:
+  - name: books
+    description: Operations on reading list entries
+paths:
+  /books:
+    get:
+      tags: [books]
+      summary: List every entry in the reading list
+      operationId: listBooks
+      responses:
+        "200":
+          description: The reading list, ordered by creation time
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Book"
+    post:
+      tags: [books]
+      summary: Add a new entry
+      operationId: createBook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookInput"
+      responses:
+        "201":
+          description: The entry was created and stored
+          headers:
+            Location:
+              description: Path of the new entry, for example /books/8b6f4c1e
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Book"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+  /books/{id}:
+    parameters:
+      - $ref: "#/components/parameters/BookId"
+    get:
+      tags: [books]
+      summary: Read one entry
+      operationId: getBook
+      responses:
+        "200":
+          description: The requested entry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Book"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      tags: [books]
+      summary: Replace the mutable fields of an entry
+      operationId: updateBook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookInput"
+      responses:
+        "200":
+          description: The updated entry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Book"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      tags: [books]
+      summary: Remove an entry
+      operationId: deleteBook
+      responses:
+        "204":
+          description: The entry was removed
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  parameters:
+    BookId:
+      name: id
+      in: path
+      required: true
+      description: Identifier assigned by the service when the entry is created
+      schema:
+        type: string
+        format: uuid
+  responses:
+    BadRequest:
+      description: The request body or a field violates the contract
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error: "Validation failed"
+            details:
+              - "title must be between 1 and 200 characters"
+              - "rating must be between 1 and 5"
+    NotFound:
+      description: No entry exists with the given identifier
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          example:
+            error: "Book not found"
+            details:
+              - "no entry with id 8b6f4c1e"
+  schemas:
+    BookStatus:
+      type: string
+      description: Reading progress of the entry
+      enum:
+        - TO_READ
+        - READING
+        - FINISHED
+    Book:
+      type: object
+      required: [id, title, author, status, createdAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Assigned by the service, never supplied by the client
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        author:
+          type: string
+          minLength: 1
+          maxLength: 120
+        status:
+          $ref: "#/components/schemas/BookStatus"
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          nullable: true
+          description: Optional personal rating, absent until the reader scores the book
+        createdAt:
+          type: string
+          format: date-time
+          description: Assigned by the service in UTC
+    BookInput:
+      type: object
+      required: [title, author, status]
+      description: Fields a client may submit. The identifier and the creation time are assigned by the service.
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        author:
+          type: string
+          minLength: 1
+          maxLength: 120
+        status:
+          $ref: "#/components/schemas/BookStatus"
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          nullable: true
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          description: One sentence describing what went wrong
+        details:
+          type: array
+          description: One entry per violated rule, empty when there is nothing to add
+          items:
+            type: string
