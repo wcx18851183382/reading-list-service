@@ -44,6 +44,8 @@ Libraries, documentation and tutorials used during implementation, extended as t
 - JUnit 5 (testing)
 - Detekt, ktlint (static analysis)
 - JaCoCo (coverage)
+- Shadow (fat jar packaging)
+- SLF4J (logging facade, bound to nop in the client so that standard output stays clean)
 
 ## AI usage disclosure
 
