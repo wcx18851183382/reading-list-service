@@ -37,3 +37,45 @@ Append entries in chronological order. Each entry records the decisions and thei
 1. Merge the bootstrap pull request (Gradle wrapper, pinned dependency versions, four empty modules) once it is approved.
 2. Create the stage cards on the board (G0–G7).
 3. Add the CI workflow that runs the quality gate on every push and blocks merges when it fails.
+
+## 2026-12-05, second entry
+
+### What happened
+
+- Pull request #1 (README and this record) was merged into `main` after a review by Zhou Ruibo.
+- Pull request #2 (Gradle wrapper, version catalog, four empty modules) was merged after two approving reviews, one from each of the other members.
+- The first attempt to merge #2 was blocked. The merge box reported "Merging is blocked: at least 1 approving review is required by reviewers with write access", because a review only counts when the reviewer holds write permission on the repository. Both reviewers were given write access and the pull request then merged with two counted approvals.
+
+### Decisions and reasons
+
+1. Both members other than the lead hold write access rather than read access.
+   Reason: the brief asks the submitted repository to reflect the work of every named student, which is only possible if each member can commit on a branch of this repository; read access also prevents their reviews from counting towards the required approval.
+2. The pipeline is introduced before any application code, on the same terms as the build in #2, so that every later change is compiled, analysed and measured by the same command from its first commit.
+   Reason: a gate added after the code is written cannot show that the code was written under it.
+3. The CI job is named `quality-gate` so that it can become the required status check on `main` as soon as it has run once.
+   Reason: the brief requires merges to be blocked when the quality gate fails, which needs the check to exist in the repository's check list first.
+
+### Task assignment
+
+| Member | Task this round | Status |
+| --- | --- | --- |
+| Wang Chenxu | CI workflow, then the shared model and the service skeleton | Workflow done in this pull request; service next |
+| Xu Bowen | Review this workflow, then own the API contract document | Review requested; contract next |
+| Zhou Ruibo | Create the board cards and check the pipeline output | Board next; pipeline check after the first run |
+
+### Tool-chain state
+
+| Part | Status |
+| --- | --- |
+| Repository | `main` carries documentation and build; branch protection active; both collaborators hold write access |
+| Build | Gradle 8.7 wrapper, pinned versions, four modules, `qualityGate` and `printVersion` tasks working locally |
+| Tests | None yet; the gate reports NO-SOURCE for empty modules |
+| Static analysis | Detekt and ktlint configured, no findings |
+| CI/CD | Workflow added in this pull request; first run pending; release job not written yet |
+| Release | Not started |
+
+### Next steps
+
+1. Watch the first `quality-gate` run, then add it to `main` as a required status check.
+2. Create the board cards (G0–G7) with owners and status.
+3. Add the shared model and the API contract, then the service with its persistence layer.
