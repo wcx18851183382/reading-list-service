@@ -19,3 +19,8 @@ client/build/libs/*.jar
 dist/*.jar
 report.pdf
 report.html
+
+# Performance runs write their CSV beside the jar; a downloaded release jar is
+# an input to a measurement, not part of the tree.
+perf-*.csv
+reading-list-*-1.0.*.jar
