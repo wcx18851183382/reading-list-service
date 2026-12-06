@@ -234,6 +234,9 @@ Append entries in chronological order. Each entry records the decisions and thei
 - Zhou Ruibo verified the published v1.0.0 artefacts on his own machine and committed `docs/release-verification.md`: both SHA256 values match `SHA256SUMS.txt`, the service starts on the port and database path it is given, the five client commands behave as documented, and the client exits 0, 2 and 3 in the three cases. The note also records the one discrepancy it found: the manual's example uses `1` as an id, while the service assigns UUIDs.
 - Tag `v1.0.1` was cut on `e16e0ba`, the merge commit of #27, after `./gradlew clean qualityGate` had passed locally in 2m30s. The release published the two jars and `SHA256SUMS.txt`; both jars were downloaded again and their hashes matched the published file, and a run against a temporary database returned exit code 0 for the five commands and exit code 3 for `list` after the service had been stopped.
 - Xu Bowen measured the `v1.0.0` and `v1.0.1` jars on his own machine with the committed scripts, wrote the six summary rows and the machine details into #12, and moved that card to Done. The numbers and their reading are in `docs/performance.md`.
+- #29 carried the performance appendix and the correction to this record; it was approved by Zhou Ruibo and by Xu Bowen, passed the gate, and was merged as `5c4c7e1`. The Appendix states its own limits: one machine, 300 requests per operation, and a scope that justifies the storage setting rather than a general performance claim.
+- `docs/REPORT.md` was written and then exported to `Reading-List-Service-Team-Report.pdf` for submission. It follows the structure the brief asks for: design, toolchain decisions with their justification, results, team process, one contribution statement per member, and the commands that reproduce every number quoted in it.
+- `docs/release-notes-v1.1.0.md` was written so that the submission tag carries hand-written notes in front of the generated change list, the way `v1.0.0` did.
 
 ### Decisions and reasons
 
@@ -254,15 +257,15 @@ Append entries in chronological order. Each entry records the decisions and thei
 
 | Member | Task this round | Status |
 | --- | --- | --- |
-| Wang Chenxu | Integration tests (#9), the release workflow (#11), the contract gap and the run steps (#25), the measurement scripts (#26), the tag and this entry | `v1.0.1` published; the report next |
-| Xu Bowen | Read the pull requests against the contract and the verification note; measure the two jars | Approved #25, #26 and #28 after they had been merged; measured both jars on his machine and recorded the six rows in #12 |
-| Zhou Ruibo | Read and approve #22 to #27, then verify the v1.0.0 assets on his own machine | Verification committed; the report (#13) next |
+| Wang Chenxu | Integration tests (#9), the release workflow (#11), the contract gap and the run steps (#25), the measurement scripts (#26), the performance appendix (#29), the tag and this entry | `v1.0.1` published; the report written and exported to PDF |
+| Xu Bowen | Read the pull requests against the contract and the verification note; measure the two jars | Approved #25, #26, #28 and #29; measured both jars on his machine and recorded the six rows in #12 |
+| Zhou Ruibo | Read and approve #22 to #29, then verify the v1.0.0 assets on his own machine | Verification committed; #29 merged |
 
 ### Tool-chain state
 
 | Part | Status |
 | --- | --- |
-| Repository | `main` carries the build, the pipelines, the contract, the service, the client, the tests and this record; seventeen pull requests merged; branch protection active |
+| Repository | `main` carries the build, the pipelines, the contract, the service, the client, the tests and this record; nineteen pull requests merged when this entry was written; branch protection active |
 | Build | Gradle 8.7 wrapper, four modules; `qualityGate` and `printVersion` work; a release build takes its version from the tag |
 | Tests | 57 tests: 5 in the shared module, 16 in the service module, 17 in the client module, 19 in the integration module (10 contract, 9 end-to-end) |
 | Static analysis | Detekt and ktlint report no findings; a finding fails the gate |
@@ -272,6 +275,6 @@ Append entries in chronological order. Each entry records the decisions and thei
 
 ### Next steps
 
-1. The report (#13) as Markdown exported to PDF, with the per-member contribution statements.
-2. The demonstration, ending with a small change taken from commit to green pipeline to a published artefact.
-3. A final tag that carries the record, the performance appendix and the report together, so the submitted commit is the one that holds all of the evidence.
+1. Merge the report pull request once a member other than its author has approved it and the gate is green.
+2. Cut `v1.1.0` on the merge commit: the same code as `v1.0.1`, carrying this record, the performance appendix, the report and the hand-written notes, so the submitted commit is the one that holds all of the evidence.
+3. Close #13 when the tag is published: the submission is the PDF, the repository URL and the tag, and the card is what tracks them.
