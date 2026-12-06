@@ -257,9 +257,9 @@ Append entries in chronological order. Each entry records the decisions and thei
 
 | Member | Task this round | Status |
 | --- | --- | --- |
-| Wang Chenxu | Integration tests (#9), the release workflow (#11), the contract gap and the run steps (#25), the measurement scripts (#26), the tag and this entry | `v1.0.1` published; the report next |
-| Xu Bowen | Read the pull requests against the contract and the verification note; measure the two jars | Approved #25, #26 and #28 after they had been merged; measured both jars on his machine and recorded the six rows in #12 |
-| Zhou Ruibo | Read and approve #22 to #27, then verify the v1.0.0 assets on his own machine | Verification committed; the report (#13) next |
+| Wang Chenxu | Integration tests (#9), the release workflow (#11), the contract gap and the run steps (#25), the measurement scripts (#26), the performance appendix (#29), the tag and this entry | `v1.0.1` published; the report written and exported to PDF |
+| Xu Bowen | Read the pull requests against the contract and the verification note; measure the two jars | Approved #25, #26, #28 and #29; measured both jars on his machine and recorded the six rows in #12 |
+| Zhou Ruibo | Read and approve #22 to #29, then verify the v1.0.0 assets on his own machine | Verification committed; #29 merged |
 
 ### Tool-chain state
 
@@ -277,4 +277,4 @@ Append entries in chronological order. Each entry records the decisions and thei
 
 1. Merge the report pull request once a member other than its author has approved it and the gate is green.
 2. Cut `v1.1.0` on the merge commit: the same code as `v1.0.1`, carrying this record, the performance appendix, the report and the hand-written notes, so the submitted commit is the one that holds all of the evidence.
-3. Rehearse the demonstration: a small change taken from commit to green pipeline to a published artefact, then the questions.
+3. Close #13 when the tag is published: the submission is the PDF, the repository URL and the tag, and the card is what tracks them.
