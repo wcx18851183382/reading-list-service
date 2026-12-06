@@ -4,7 +4,7 @@
 **Assignment:** CA2 — Team Assignment  
 **Repository:** https://github.com/wcx18851183382/reading-list-service  
 **Latest release assessed:** v1.0.1  
-**Submission tag:** v1.1.0
+**Submission tag:** v1.1.1
 
 | Member | GitHub account | Main area |
 | --- | --- | --- |
