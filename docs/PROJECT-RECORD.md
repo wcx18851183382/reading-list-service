@@ -227,9 +227,12 @@ Append entries in chronological order. Each entry records the decisions and thei
 - Each merge pulled `main` forward, so the remaining branches were brought up to date with the "Update branch" button and their checks re-run before merging. That is why #22 and #24 carry a "Merge branch 'main'" commit in front of the merge commit, and why the tagged history has three merge commits rather than one.
 - The client had two tests JUnit had been skipping silently, because their bodies returned a value other than `Unit`. They now run, which took the client module from 15 to 17 tests. `assertEveryModuleRanTests` was added to the root build so that a module producing no test results fails the gate; it was checked by moving the integration test sources away and watching the gate fail with "no test results were produced by: integration-tests".
 - Tag `v1.0.0` was cut on `aa3ab40`, the merge commit of #24, after `./gradlew clean qualityGate` had passed locally in 2m18s. The Release workflow ran the same gate on the tagged commit and published `reading-list-service-1.0.0.jar`, `reading-list-client-1.0.0.jar` and `SHA256SUMS.txt`, with the hand-written notes followed by the generated change list.
-- The two jars were then downloaded again and driven by hand against a temporary database: both checksums matched `SHA256SUMS.txt`, the five commands returned exit code 0, and `list` against a stopped service returned the unreachable message with exit code 3.
+- The two jars were then downloaded again by the lead and driven by hand against a temporary database: both checksums matched `SHA256SUMS.txt`, the five commands returned exit code 0, and `list` against a stopped service returned the unreachable message with exit code 3.
 - Cards #9 and #11 were moved to Done, and the project automation closed both issues as completed.
 - The contract now declares `500` on all five operations, because the handlers do return it when storage fails; a document that stays silent about that is wrong in the direction that costs a reader the most.
+- Pull requests #25, #26 and #27 were merged, each after an approving review from Zhou Ruibo: #25 declares the `500` response in the contract, documents how to run the service and the client, and records the release; #26 commits with `synchronous=NORMAL`, ships the two measurement scripts and keeps the rejected WAL result in its description; #27 carries Zhou Ruibo's own verification of the v1.0.0 assets. Xu Bowen was asked for a second reading on all three and had not submitted one when they merged.
+- Zhou Ruibo verified the published v1.0.0 artefacts on his own machine and committed `docs/release-verification.md`: both SHA256 values match `SHA256SUMS.txt`, the service starts on the port and database path it is given, the five client commands behave as documented, and the client exits 0, 2 and 3 in the three cases. The note also records the one discrepancy it found: the manual's example uses `1` as an id, while the service assigns UUIDs.
+- Tag `v1.0.1` was cut on `e16e0ba`, the merge commit of #27, after `./gradlew clean qualityGate` had passed locally in 2m30s. The release published the two jars and `SHA256SUMS.txt`; both jars were downloaded again and their hashes matched the published file, and a run against a temporary database returned exit code 0 for the five commands and exit code 3 for `list` after the service had been stopped.
 
 ### Decisions and reasons
 
@@ -243,28 +246,30 @@ Append entries in chronological order. Each entry records the decisions and thei
    Reason: the release workflow runs `qualityGate` on the tagged commit, so the tests have to be in `main` before the first tag exists; the record then describes the state that the tag publishes.
 5. `500` was added to the contract rather than the handler being changed to avoid returning it.
    Reason: a storage failure is a real outcome and the client already maps it to exit code 1; hiding the status would have made the document easier to satisfy and less true.
+6. The verification note travelled in a pull request opened by the lead rather than by the member who wrote it.
+   Reason: GitHub does not let anyone approve their own pull request, so a branch pushed by the member who wrote the note could not carry that member's approval; opening it from the lead's account lets a second member read and approve it, which is what protection asks for and what happened.
 
 ### Task assignment
 
 | Member | Task this round | Status |
 | --- | --- | --- |
-| Wang Chenxu | Integration tests (#9), release workflow (#11), the tag, the contract gap and this entry | Merged and tagged; report next |
-| Xu Bowen | Read the three pull requests against the contract | Second reading not submitted; performance data (#12) next |
-| Zhou Ruibo | Read and approve the three pull requests | Done; release verification and the report (#13) next |
+| Wang Chenxu | Integration tests (#9), the release workflow (#11), the contract gap and the run steps (#25), the measurement scripts (#26), the tag and this entry | `v1.0.1` published; the report next |
+| Xu Bowen | Read the pull requests against the contract and the verification note | Second reading not submitted; performance data (#12) next |
+| Zhou Ruibo | Read and approve #22 to #27, then verify the v1.0.0 assets on his own machine | Verification committed; the report (#13) next |
 
 ### Tool-chain state
 
 | Part | Status |
 | --- | --- |
-| Repository | `main` carries the build, the pipelines, the contract, the service, the client, the tests and this record; fourteen pull requests merged; branch protection active |
+| Repository | `main` carries the build, the pipelines, the contract, the service, the client, the tests and this record; seventeen pull requests merged; branch protection active |
 | Build | Gradle 8.7 wrapper, four modules; `qualityGate` and `printVersion` work; a release build takes its version from the tag |
 | Tests | 57 tests: 5 in the shared module, 16 in the service module, 17 in the client module, 19 in the integration module (10 contract, 9 end-to-end) |
 | Static analysis | Detekt and ktlint report no findings; a finding fails the gate |
 | CI/CD | `quality-gate` runs on every push and pull request and is a required status check on `main`; the release job runs on any `v*` tag and publishes only when the gate passes |
-| Release | `v1.0.0` published with two jars and `SHA256SUMS.txt`; both checksums verified against a fresh download |
+| Release | `v1.0.0` and `v1.0.1` published, each with two jars and `SHA256SUMS.txt`; both releases were downloaded again and their checksums matched, and the `v1.0.1` jars were driven by hand against a temporary database |
 
 ### Next steps
 
-1. Performance evidence (#12): measure the tagged jar, and record what was measured, what it showed and what was changed as a result.
+1. Performance evidence (#12): measure the `v1.0.1` jar against the `v1.0.0` jar on one machine, then record what was measured, what it showed and what was changed as a result.
 2. The report (#13) as Markdown exported to PDF, with the per-member contribution statements.
 3. The demonstration, ending with a small change taken from commit to green pipeline to a published artefact.
