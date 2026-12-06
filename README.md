@@ -59,23 +59,28 @@ java -jar client/build/libs/reading-list-client-0.1.0-dev.jar --base-url http://
 
 `add` prints the new entry with its identifier; use that identifier in `get`, `update` and `delete`. `--json` prints the service body unchanged instead of a table. The client exits with `0` on success, `2` when the service rejects the request, `3` when the service cannot be reached, and `1` when the answer cannot be read.
 
-The jars attached to release `v1.0.0` behave the same way; `SHA256SUMS.txt` beside them carries the checksums.
+The jars attached to release `v1.1.0` behave the same way; `SHA256SUMS.txt` beside them carries the checksums.
 
 ## Dependencies and references
 
-Libraries, documentation and tutorials used during implementation, extended as the work progresses:
+Libraries, documentation and tutorials used during implementation, extended as the work progresses. Every entry links to the source that was read while the code was written, so a reader can check the API the code relies on:
 
-- Gradle (build and dependency management)
-- Ktor (HTTP server)
-- Clikt (CLI argument parsing)
-- kotlinx.serialization (serialization)
-- SQLite JDBC (persistence)
-- JUnit 5 (testing)
-- Detekt, ktlint (static analysis)
-- JaCoCo (coverage)
-- Shadow (fat jar packaging)
-- SLF4J (logging facade, bound to nop in the client so that standard output stays clean)
-- SnakeYAML (reading `docs/api/openapi.yaml` in the contract tests, so the assertions come from the document)
+- Kotlin language and standard library — https://kotlinlang.org/docs/home.html
+- Gradle, the wrapper and version catalogues — https://docs.gradle.org/current/userguide/gradle_wrapper.html and https://docs.gradle.org/current/userguide/platforms.html
+- Ktor (HTTP server) — https://ktor.io/docs/
+- Clikt (CLI argument parsing) — https://ajalt.github.io/clikt/
+- kotlinx.serialization (serialization) — https://github.com/Kotlin/kotlinx.serialization
+- SQLite JDBC (persistence) — https://github.com/xerial/sqlite-jdbc
+- SQLite pragmas, including `synchronous` and journal modes — https://www.sqlite.org/pragma.html
+- JUnit 5 (testing) — https://junit.org/junit5/docs/current/user-guide/
+- Detekt (static analysis) — https://detekt.dev/
+- ktlint and its Gradle plugin (static analysis) — https://pinterest.github.io/ktlint/ and https://github.com/JLLeitschuh/ktlint-gradle
+- JaCoCo (coverage) — https://www.jacoco.org/jacoco/trunk/doc/
+- Shadow (fat jar packaging) — https://imperceptiblethoughts.com/shadow/
+- SLF4J (logging facade, bound to nop in the client so that standard output stays clean) — https://www.slf4j.org/
+- Logback (logging implementation in the service) — https://logback.qos.ch/
+- SnakeYAML (reading `docs/api/openapi.yaml` in the contract tests, so the assertions come from the document) — https://bitbucket.org/snakeyaml/snakeyaml
+- GitHub Actions, branch protection and generated release notes — https://docs.github.com/actions, https://docs.github.com/repositories/configuring-branches-and-merges-in-your-repository/managing-a-branch-protection-rule and https://docs.github.com/repositories/releasing-projects-on-github/automatically-generated-release-notes
 
 ## AI usage disclosure
 
