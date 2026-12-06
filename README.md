@@ -32,6 +32,35 @@ Release builds override the version with `-PreleaseVersion=<x.y.z>`; the same ve
 
 On Windows use `gradlew.bat` in place of `./gradlew`.
 
+### Running the service and the client
+
+The build produces two self-contained jars, `service/build/libs/reading-list-service-<version>.jar` and `client/build/libs/reading-list-client-<version>.jar`. The same two files are attached to every release. Start the service in one terminal:
+
+```bash
+java -jar service/build/libs/reading-list-service-0.1.0-dev.jar
+```
+
+It listens on `127.0.0.1:8080` and keeps the list in `./data/reading-list.db`. Both can be changed without rebuilding:
+
+| Variable | Meaning | Default |
+| --- | --- | --- |
+| `RLS_PORT` | Port the service listens on | `8080` |
+| `RLS_DB_PATH` | SQLite file holding the list | `./data/reading-list.db` |
+
+In a second terminal, drive it with the client. Global options come before the subcommand:
+
+```bash
+java -jar client/build/libs/reading-list-client-0.1.0-dev.jar --base-url http://127.0.0.1:8080 list
+java -jar client/build/libs/reading-list-client-0.1.0-dev.jar --base-url http://127.0.0.1:8080 add --title "Dune" --author "Frank Herbert" --status TO_READ
+java -jar client/build/libs/reading-list-client-0.1.0-dev.jar --base-url http://127.0.0.1:8080 get <id>
+java -jar client/build/libs/reading-list-client-0.1.0-dev.jar --base-url http://127.0.0.1:8080 update <id> --title "Dune" --author "Frank Herbert" --status FINISHED --rating 5
+java -jar client/build/libs/reading-list-client-0.1.0-dev.jar --base-url http://127.0.0.1:8080 delete <id>
+```
+
+`add` prints the new entry with its identifier; use that identifier in `get`, `update` and `delete`. `--json` prints the service body unchanged instead of a table. The client exits with `0` on success, `2` when the service rejects the request, `3` when the service cannot be reached, and `1` when the answer cannot be read.
+
+The jars attached to release `v1.0.0` behave the same way; `SHA256SUMS.txt` beside them carries the checksums.
+
 ## Dependencies and references
 
 Libraries, documentation and tutorials used during implementation, extended as the work progresses:
