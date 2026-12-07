@@ -14,6 +14,13 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+
+# Windows PowerShell 5.1 hands the script a synchronization context, and blocking on an
+# HttpClient task with .Result then deadlocks: the continuation waits for the very thread that is
+# waiting for it, so the measurement never finishes. Dropping the context lets those continuations
+# run on the thread pool. PowerShell 7 has no such context and is unaffected.
+[System.Threading.SynchronizationContext]::SetSynchronizationContext($null)
+
 Add-Type -AssemblyName System.Net.Http
 
 $db = Join-Path $env:TEMP "perf-$Port.db"
@@ -27,9 +34,14 @@ $out = Join-Path (Get-Location) "perf-$Port.csv"
 $log = Join-Path $env:TEMP "perf-service-$Port.log"
 $err = Join-Path $env:TEMP "perf-service-$Port.err"
 
+# Start-Process joins this list into one command line, so a jar path that contains a space has to
+# carry its own quotes; without them java receives only the part before the first space and exits
+# on an unknown option. Resolved first so a relative -Jar works from any working directory.
+$jarPath = (Resolve-Path -LiteralPath $Jar).Path
+
 $start = @{
     FilePath = "java"
-    ArgumentList = @("-jar", (Resolve-Path $Jar).Path)
+    ArgumentList = @("-jar", ('"{0}"' -f $jarPath))
     PassThru = $true
     RedirectStandardOutput = $log
     RedirectStandardError = $err

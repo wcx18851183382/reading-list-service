@@ -33,7 +33,18 @@ at a time, over the loopback interface. The measurement environment:
 
 The CSVs are `perf-18081.csv` and `perf-18082.csv`. They are excluded by
 `.gitignore` because a run's output is an input to a measurement, not part of the
-tree; the numbers below are what `summarise.ps1` printed from them.
+tree, so they are not in the repository; the numbers below are what
+`summarise.ps1` printed from them.
+
+Where the table comes from: it was produced on Xu Bowen's machine, and the six
+summary rows and the machine are in issue #12
+(https://github.com/wcx18851183382/reading-list-service/issues/12). The raw CSVs
+behind those rows were not kept. The same two jars were measured again on the
+lead's machine with the script in this repository, and `create` came out at
+7.80 → 6.88 ms on the mean where the table has 4.70 → 4.49 ms; the levels follow
+the hardware, the direction does not. The three commands under Reproduce settle
+the question on any machine, which is why the script is in the repository and the
+CSVs are not.
 
 ## What it showed
 
@@ -73,11 +84,12 @@ and `p99` is about 1.5 times the mean, so roughly one request in a hundred pays
 for a garbage collection pause or a scheduling delay. Any claim about this
 service being "fast" should be a claim about its percentiles, not its maximum.
 
-An earlier measurement taken during development, on the lead's machine and
-against the same two versions, showed the same shape (create 6.88 ms on v1.0.0
-and 6.49 ms on v1.0.1). The absolute numbers differ because the hardware differs;
-the table above is the independent run by Xu Bowen on his machine and is the one
-this report quotes.
+An earlier measurement taken during development, on the lead's machine, against
+the same two versions, the same script and the same 300 requests per operation,
+showed the same shape (create 6.88 ms on v1.0.0 and 6.49 ms on v1.0.1). Its CSVs
+were not kept either, so those two figures are a direction check only. The
+absolute numbers differ because the hardware differs; the table above is the
+independent run by Xu Bowen on his machine and is the one this report quotes.
 
 ## What was changed as a result
 
@@ -124,4 +136,7 @@ powershell -ExecutionPolicy Bypass -File scripts/perf/summarise.ps1 perf-18081.c
 ```
 
 The first two lines write `perf-18081.csv` and `perf-18082.csv` where they are
-run; the third prints the six lines that the table above is built from.
+run; the third prints the six lines that the table above is built from. The script
+quotes the jar path it passes to `java`, so a folder whose name contains a space
+works, and it clears the Windows PowerShell 5.1 synchronization context that would
+otherwise deadlock the measuring calls.
