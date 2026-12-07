@@ -69,6 +69,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Book"
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
         "500":
@@ -103,6 +105,8 @@ paths:
       responses:
         "204":
           description: The entry was removed
+        "400":
+          $ref: "#/components/responses/BadRequest"
         "404":
           $ref: "#/components/responses/NotFound"
         "500":
