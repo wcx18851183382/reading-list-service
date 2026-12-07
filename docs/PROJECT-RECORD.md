@@ -304,6 +304,7 @@ If the project were continued, the order the appendix suggests is accounts and a
 - This record contradicted itself about #33: the entry said it was merged once both reviewers had approved it, while the task table said one of them had not been asked. The pull request shows approvals from `Emr123-vs` and `xubowen1234`, and the table now says so.
 - The change that carries these four corrections is one pull request. The tag for this round becomes `v1.1.3`, cut on its merge commit: the ordering it corrects is behaviour, so it needs a tag of its own, and `v1.1.0`, `v1.1.1` and `v1.1.2` stay where they are.
 - Re-reading the notes and the report before asking for review turned up two more statements to correct in the same change: the `v1.1.3` notes counted the five earlier tags as four, and section 2.3 said the list sorts in memory where the order is in fact computed in the query. Both are corrected here rather than left to a further round.
+- A third reading of the pushed branch raised three points, all fair. Two are fixed in this change: the performance section now gives the third run its terms (lead's machine, same script, same 300 requests, CSVs not kept) instead of calling it "another machine", and every address in the report is a link, with the `Actions` one filtered to the `v1.1.3` run. The third is publication: `v1.1.3` does not exist until this pull request is merged and the tag is pushed, which is the next step and the reason the cover already names it.
 
 ### Decisions and reasons
 

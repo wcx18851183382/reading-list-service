@@ -2,7 +2,7 @@
 
 **Module:** Software Development Tools, NUIST–SETU Joint Programme, 2026–2027  
 **Assignment:** CA2 — Team Assignment  
-**Repository:** https://github.com/wcx18851183382/reading-list-service  
+**Repository:** <https://github.com/wcx18851183382/reading-list-service>  
 **Latest release assessed:** v1.0.1  
 **Submission tag:** v1.1.3
 
@@ -277,10 +277,10 @@ sitting in a folder whose path contains a space starts. Its JARs are therefore n
 measured here, and the performance figures below describe `v1.0.0` and `v1.0.1` rather than the
 submission build.
 
-The release, the gate run and the board are one click each:
-https://github.com/wcx18851183382/reading-list-service/releases/tag/v1.1.3,
-https://github.com/wcx18851183382/reading-list-service/actions and
-https://github.com/users/wcx18851183382/projects/3/views/1.
+The release, the gate run and the board are one click each: the
+[v1.1.3 release page](https://github.com/wcx18851183382/reading-list-service/releases/tag/v1.1.3),
+[the release workflow run that publishes it](https://github.com/wcx18851183382/reading-list-service/actions/workflows/release.yml?query=tag%3Av1.1.3),
+and [the project board](https://github.com/users/wcx18851183382/projects/3/views/1).
 
 | Release | Service JAR | Client JAR | Checksums | Notes |
 | --- | --- | --- | --- | --- |
@@ -320,9 +320,11 @@ configuration was measured and rejected because it made reads slower. The findin
 honest scope: 300 requests per operation on one machine is enough to justify this small change, not
 enough to make a general performance claim, and the report does not make one.
 
-An earlier measurement on another machine showed the same shape (create 6.88 → 6.49 ms, reads
-unchanged), which is consistent with the effect being the storage setting rather than a property of
-one laptop.
+An earlier run during development, on the lead's machine, against the same two versions and the same
+300 requests per operation, showed the same shape on the mean: `create` 6.88 → 6.49 ms with reads
+unchanged. Its CSVs were not kept either, so those two figures are quoted only as a direction check,
+under the same terms as the table in `docs/performance.md`; the table above is the independent run on
+Xu Bowen's machine.
 
 ### 4.4 Independent release verification
 
@@ -435,24 +437,24 @@ powershell -ExecutionPolicy Bypass -File scripts/perf/summarise.ps1 perf-18081.c
 
 All libraries are version-pinned in `gradle/libs.versions.toml` and cited in the README.
 
-- Kotlin language and standard library — https://kotlinlang.org/docs/home.html
-- Ktor server and client — https://ktor.io/docs/
-- kotlinx.serialization — https://github.com/Kotlin/kotlinx.serialization
-- Clikt command-line parser — https://ajalt.github.io/clikt/
-- SQLite JDBC driver (Xerial) — https://github.com/xerial/sqlite-jdbc
-- SQLite documentation, including `synchronous` and journal modes — https://www.sqlite.org/pragma.html
-- JUnit 5 — https://junit.org/junit5/docs/current/user-guide/
-- Gradle build tool and wrapper — https://docs.gradle.org/current/userguide/gradle_wrapper.html
-- Gradle version catalogues — https://docs.gradle.org/current/userguide/platforms.html
-- detekt static analysis — https://detekt.dev/
-- ktlint — https://pinterest.github.io/ktlint/
-- ktlint Gradle plugin — https://github.com/JLLeitschuh/ktlint-gradle
-- JaCoCo coverage — https://www.jacoco.org/jacoco/trunk/doc/
-- Shadow JAR plugin — https://imperceptiblethoughts.com/shadow/
-- SnakeYAML, used to read the OpenAPI contract in tests — https://bitbucket.org/snakeyaml/snakeyaml
-- Logback and SLF4J — https://logback.qos.ch/ and https://www.slf4j.org/
-- GitHub Actions — https://docs.github.com/actions
-- GitHub branch protection and required reviews — https://docs.github.com/repositories/configuring-branches-and-merges-in-your-repository/managing-a-branch-protection-rule
-- GitHub Releases and generated release notes — https://docs.github.com/repositories/releasing-projects-on-github/automatically-generated-release-notes
+- Kotlin language and standard library — <https://kotlinlang.org/docs/home.html>
+- Ktor server and client — <https://ktor.io/docs/>
+- kotlinx.serialization — <https://github.com/Kotlin/kotlinx.serialization>
+- Clikt command-line parser — <https://ajalt.github.io/clikt/>
+- SQLite JDBC driver (Xerial) — <https://github.com/xerial/sqlite-jdbc>
+- SQLite documentation, including `synchronous` and journal modes — <https://www.sqlite.org/pragma.html>
+- JUnit 5 — <https://junit.org/junit5/docs/current/user-guide/>
+- Gradle build tool and wrapper — <https://docs.gradle.org/current/userguide/gradle_wrapper.html>
+- Gradle version catalogues — <https://docs.gradle.org/current/userguide/platforms.html>
+- detekt static analysis — <https://detekt.dev/>
+- ktlint — <https://pinterest.github.io/ktlint/>
+- ktlint Gradle plugin — <https://github.com/JLLeitschuh/ktlint-gradle>
+- JaCoCo coverage — <https://www.jacoco.org/jacoco/trunk/doc/>
+- Shadow JAR plugin — <https://imperceptiblethoughts.com/shadow/>
+- SnakeYAML, used to read the OpenAPI contract in tests — <https://bitbucket.org/snakeyaml/snakeyaml>
+- Logback and SLF4J — <https://logback.qos.ch/> and <https://www.slf4j.org/>
+- GitHub Actions — <https://docs.github.com/actions>
+- GitHub branch protection and required reviews — <https://docs.github.com/repositories/configuring-branches-and-merges-in-your-repository/managing-a-branch-protection-rule>
+- GitHub Releases and generated release notes — <https://docs.github.com/repositories/releasing-projects-on-github/automatically-generated-release-notes>
 - OpenAPI Specification 3.0 — https://spec.openapis.org/oas/v3.0.3
 - Git documentation — https://git-scm.com/doc

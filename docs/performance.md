@@ -84,11 +84,12 @@ and `p99` is about 1.5 times the mean, so roughly one request in a hundred pays
 for a garbage collection pause or a scheduling delay. Any claim about this
 service being "fast" should be a claim about its percentiles, not its maximum.
 
-An earlier measurement taken during development, on the lead's machine and
-against the same two versions, showed the same shape (create 6.88 ms on v1.0.0
-and 6.49 ms on v1.0.1). The absolute numbers differ because the hardware differs;
-the table above is the independent run by Xu Bowen on his machine and is the one
-this report quotes.
+An earlier measurement taken during development, on the lead's machine, against
+the same two versions, the same script and the same 300 requests per operation,
+showed the same shape (create 6.88 ms on v1.0.0 and 6.49 ms on v1.0.1). Its CSVs
+were not kept either, so those two figures are a direction check only. The
+absolute numbers differ because the hardware differs; the table above is the
+independent run by Xu Bowen on his machine and is the one this report quotes.
 
 ## What was changed as a result
 
