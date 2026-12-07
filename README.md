@@ -59,7 +59,7 @@ java -jar client/build/libs/reading-list-client-0.1.0-dev.jar --base-url http://
 
 `add` prints the new entry with its identifier; use that identifier in `get`, `update` and `delete`. `--json` prints the service body unchanged instead of a table. The client exits with `0` on success, `2` when the service rejects the request, `3` when the service cannot be reached, and `1` when the answer cannot be read.
 
-The jars attached to release `v1.1.3` behave the same way; `SHA256SUMS.txt` beside them carries the checksums.
+The jars attached to release `v1.1.4` behave the same way; `SHA256SUMS.txt` beside them carries the checksums.
 
 ### Performance measurement
 
