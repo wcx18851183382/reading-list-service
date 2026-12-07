@@ -46,7 +46,7 @@ coupling them. Four Gradle modules were created:
 The `shared` module holds only data types and has no framework dependency. This is the cheapest way
 to satisfy "share the domain model where sensible": both sides of the socket agree on the same
 serializable types, yet neither imports the other's implementation. It also means the model tests
-(5 tests) run without any server or client present.
+(7 tests) run without any server or client present.
 
 The `integration-tests` module was kept outside the application modules on purpose. It has no access
 to internal functions: the end-to-end suite launches the two released JARs in separate operating
