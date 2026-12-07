@@ -67,7 +67,8 @@ The jars attached to release `v1.1.3` behave the same way; `SHA256SUMS.txt` besi
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/perf/measure.ps1 -Jar reading-list-service-1.0.0.jar -Port 18081
-powershell -ExecutionPolicy Bypass -File scripts/perf/summarise.ps1 perf-18081.csv
+powershell -ExecutionPolicy Bypass -File scripts/perf/measure.ps1 -Jar reading-list-service-1.0.1.jar -Port 18082
+powershell -ExecutionPolicy Bypass -File scripts/perf/summarise.ps1 perf-18081.csv perf-18082.csv
 ```
 
 ## Dependencies and references

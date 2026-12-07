@@ -40,9 +40,9 @@ Where the table comes from: it was produced on Xu Bowen's machine, and the six
 summary rows and the machine are in issue #12
 (https://github.com/wcx18851183382/reading-list-service/issues/12). The raw CSVs
 behind those rows were not kept. The same two jars were measured again on the
-lead's machine with the script in this repository, and `create` came out at
-7.80 → 6.88 ms on the mean where the table has 4.70 → 4.49 ms; the levels follow
-the hardware, the direction does not. The three commands under Reproduce settle
+lead's machine with the script in this repository; the levels follow the
+hardware, but the direction matches the table above. Its CSVs were not kept, so
+those figures are a direction check only. The three commands under Reproduce settle
 the question on any machine, which is why the script is in the repository and the
 CSVs are not.
 
@@ -86,7 +86,8 @@ service being "fast" should be a claim about its percentiles, not its maximum.
 
 An earlier measurement taken during development, on the lead's machine, against
 the same two versions, the same script and the same 300 requests per operation,
-showed the same shape (create 6.88 ms on v1.0.0 and 6.49 ms on v1.0.1). Its CSVs
+showed the same shape: create was slightly lower on v1.0.1 and the reads did
+not move. Its CSVs
 were not kept either, so those two figures are a direction check only. The
 absolute numbers differ because the hardware differs; the table above is the
 independent run by Xu Bowen on his machine and is the one this report quotes.
