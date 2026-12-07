@@ -56,7 +56,9 @@ java -jar reading-list-client-1.1.3.jar --base-url http://127.0.0.1:8080 list
 
 ## Before this was published
 
-- `./gradlew clean qualityGate` passed on the merge commit locally before the tag was pushed.
+- `./gradlew clean qualityGate` passed locally on the branch commit before the pull request was
+  merged, and the pipeline ran the same gate on the tagged merge commit before anything was
+  published.
 - The release workflow ran the same gate on the tagged commit and only published when it passed.
 - The service and client jars were built by that job, and their SHA-256 values are the ones in
   `SHA256SUMS.txt`.
@@ -65,7 +67,7 @@ java -jar reading-list-client-1.1.3.jar --base-url http://127.0.0.1:8080 list
 
 - `v1.1.3` was cut from a Windows machine with JDK 17 and Gradle 8.7; the pipeline runs the same gate
   on Ubuntu, which is the closest check to the laboratory machine that was available here.
-- The four tags before this one ship different code or different documents and are left where they
+- The five tags before this one ship different code or different documents and are left where they
   are; a published tag is not moved.
 - The performance figures in the report describe `v1.0.0` and `v1.0.1`. The jars here are newer than
   the ones measured, so the numbers are evidence for the storage setting, not for this build.
