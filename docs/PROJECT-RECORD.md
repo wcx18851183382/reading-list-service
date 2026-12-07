@@ -344,3 +344,22 @@ If the project were continued, the order the appendix suggests is accounts and a
 Nothing is outstanding for the submission: the PDF, the repository URL and the tag `v1.1.3` are the three things the brief asks for, and the tag points at a commit whose gate passed locally and in the pipeline.
 
 If the project were continued, the order the appendix suggests is accounts and a second list, then pagination in `list`, then a scheduled run of `scripts/perf/measure.ps1` so that the appendix follows the code instead of describing one machine on one afternoon.
+
+## 2026-12-07, second entry
+
+### What happened
+
+- A follow-up pull request added edge-case unit tests without changing production code. The `shared` module covers an error response with its details round-tripping through JSON and deserialization of the three contract statuses; the service validation rejects a blank-only author and accepts title and author at the exact length limits; the repository lists an empty database and persists a null rating on create; the client rendering keeps multi-row order, shows the dash for a missing rating, carries every book in the JSON list, and names the removed identifier in the deleted JSON; the unreadable-answer failure names the status it could not read.
+- The local `qualityGate` passes: 71 tests (7 shared, 22 service, 22 client, 20 integration: 10 contract, 10 end-to-end), with detekt and ktlint reporting no findings.
+
+### Task assignment
+
+| Member | Task this round | Status |
+| --- | --- | --- |
+| Xu Bowen | Add the edge-case unit tests and align the report and README counts | In review |
+
+### Tool-chain state
+
+| Part | Status |
+| --- | --- |
+| Tests | 71 tests: 7 shared, 22 service, 22 client, 20 integration (10 contract, 10 end-to-end) |

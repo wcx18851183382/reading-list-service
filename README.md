@@ -59,7 +59,16 @@ java -jar client/build/libs/reading-list-client-0.1.0-dev.jar --base-url http://
 
 `add` prints the new entry with its identifier; use that identifier in `get`, `update` and `delete`. `--json` prints the service body unchanged instead of a table. The client exits with `0` on success, `2` when the service rejects the request, `3` when the service cannot be reached, and `1` when the answer cannot be read.
 
-The jars attached to release `v1.1.0` behave the same way; `SHA256SUMS.txt` beside them carries the checksums.
+The jars attached to release `v1.1.3` behave the same way; `SHA256SUMS.txt` beside them carries the checksums.
+
+### Performance measurement
+
+`scripts/perf/measure.ps1` starts the service on a fresh temporary database, runs warm-up reads, then times 300 creates, list calls and reads by id; `scripts/perf/summarise.ps1` reads the resulting CSVs and prints the mean, p50, p95, p99 and maximum per operation. The raw CSVs are measurement output and are not committed to the repository.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/perf/measure.ps1 -Jar reading-list-service-1.0.0.jar -Port 18081
+powershell -ExecutionPolicy Bypass -File scripts/perf/summarise.ps1 perf-18081.csv
+```
 
 ## Dependencies and references
 

@@ -36,4 +36,12 @@ class ClientFailureTest {
         assertEquals(2, ClientFailure.Rejected(400, ErrorResponse("Validation failed")).exitCode)
         assertEquals(1, ClientFailure.Unreadable(500).exitCode)
     }
+
+    @Test
+    fun `an unreadable answer names the status it failed to read`() {
+        val failure = ClientFailure.Unreadable(500)
+
+        assertTrue(failure.message.orEmpty().contains("500"))
+        assertEquals(1, failure.exitCode)
+    }
 }

@@ -79,6 +79,24 @@ class ValidationTest {
     }
 
     @Test
+    fun `a blank-only author is rejected with the contract wording`() {
+        assertEquals(
+            listOf("author must be between 1 and 120 characters"),
+            validateBookInput(input(author = "   ")),
+        )
+    }
+
+    @Test
+    fun `title and author at the exact limit are accepted`() {
+        val details =
+            validateBookInput(
+                input(title = "a".repeat(TITLE_MAX), author = "a".repeat(AUTHOR_MAX)),
+            )
+
+        assertTrue(details.isEmpty())
+    }
+
+    @Test
     fun `a uuid is recognised and everything else is rejected`() {
         assertTrue(isUuid("550e8400-e29b-41d4-a716-446655440000"))
         assertFalse(isUuid("not-a-uuid"))

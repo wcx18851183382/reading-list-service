@@ -171,4 +171,16 @@ class BookRepositoryTest {
     fun `isHealthy reports true for an open database`() {
         assertTrue(repository.isHealthy())
     }
+
+    @Test
+    fun `an empty repository lists no entries`() {
+        assertTrue(repository.list().isEmpty())
+    }
+
+    @Test
+    fun `a created entry without a rating comes back as null`() {
+        val created = repository.create(input())
+
+        assertNull(repository.get(created.id)?.rating)
+    }
 }

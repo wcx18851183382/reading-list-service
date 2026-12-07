@@ -76,4 +76,26 @@ class ModelsTest {
     fun `status enum uses exactly the three contract values`() {
         assertEquals(listOf("TO_READ", "READING", "FINISHED"), BookStatus.values().map { it.name })
     }
+
+    @Test
+    fun `an error response with details round-trips through json`() {
+        val error =
+            ErrorResponse(
+                "Validation failed",
+                listOf("title must not be blank", "rating must be between 1 and 5"),
+            )
+
+        val encoded = json.encodeToString(ErrorResponse.serializer(), error)
+        val decoded = json.decodeFromString(ErrorResponse.serializer(), encoded)
+
+        assertEquals(error, decoded)
+        assertEquals(2, decoded.details.size)
+    }
+
+    @Test
+    fun `each contract status decodes from its serialized name`() {
+        assertEquals(BookStatus.TO_READ, json.decodeFromString<BookStatus>("\"TO_READ\""))
+        assertEquals(BookStatus.READING, json.decodeFromString<BookStatus>("\"READING\""))
+        assertEquals(BookStatus.FINISHED, json.decodeFromString<BookStatus>("\"FINISHED\""))
+    }
 }

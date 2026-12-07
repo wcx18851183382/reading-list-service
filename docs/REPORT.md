@@ -103,7 +103,7 @@ the list ever grew large enough for it to matter.
 Persistence is isolated in `BookRepository`, which knows nothing about HTTP. It receives validated
 fields and returns domain objects. Validation lives in the routing layer (`Application.kt`), so the
 repository tests can drive storage directly and the validation tests can drive rules without a
-database. This separation is what makes the 18 service tests fast and independent.
+database. This separation is what makes the 22 service tests fast and independent.
 
 All SQL uses bound parameters, which removes SQL injection as a class of defect for these five
 operations. Every connection is opened and closed with `use`, so a failure does not leak a lock.
@@ -244,13 +244,13 @@ of this report. No generated content is presented as unaided individual authorsh
 
 ### 4.1 What the gate actually runs
 
-The quality gate runs **60 tests**:
+The quality gate runs **71 tests**:
 
 | Suite | Tests | What it proves |
 | --- | --- | --- |
-| `shared` model | 5 | Serialisation and enum behaviour |
-| `service` | 18 | Persistence against SQLite and validation rules |
-| `client` | 17 | Argument parsing, rendering, error mapping, exit codes |
+| `shared` model | 7 | Serialisation and enum behaviour |
+| `service` | 22 | Persistence against SQLite and validation rules |
+| `client` | 22 | Argument parsing, rendering, error mapping, exit codes |
 | contract | 10 | The running service satisfies `docs/api/openapi.yaml` |
 | end-to-end | 10 | The shipped JARs work as a user drives them |
 
