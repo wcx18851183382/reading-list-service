@@ -1,5 +1,6 @@
 package com.readinglist.e2e
 
+import com.sun.net.httpserver.HttpServer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.jsonArray
@@ -9,6 +10,7 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import java.net.InetSocketAddress
 import java.nio.file.Path
 import java.util.UUID
 import kotlin.test.assertEquals
@@ -138,6 +140,33 @@ class EndToEndTest {
 
         assertEquals(3, run.exitCode, "an unreachable service must exit 3: ${run.err}")
         assertTrue(run.err.contains("cannot reach the service at $silent"), "the address was not named: ${run.err}")
+    }
+
+    @Test
+    fun `an answer the client cannot read exits 1 instead of blaming the service`() {
+        // A service that answers 200 with a body outside the contract: the client must report a body
+        // it cannot read (exit 1), not a service that is not there (exit 3).
+        val fake = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
+        fake.createContext("/books") { exchange ->
+            val body = "{}".toByteArray()
+            exchange.responseHeaders.add("Content-Type", "application/json")
+            exchange.sendResponseHeaders(200, body.size.toLong())
+            exchange.responseBody.use { it.write(body) }
+        }
+        fake.start()
+        val address = "http://127.0.0.1:${fake.address.port}"
+        try {
+            val run = Cli.run(address, "list")
+
+            assertEquals(1, run.exitCode, "an unreadable answer must exit 1: ${run.err}")
+            assertTrue(run.err.contains("cannot read"), "the failure was not named: ${run.err}")
+            assertTrue(
+                !run.err.contains("cannot reach the service"),
+                "a service that answered was reported as unreachable: ${run.err}",
+            )
+        } finally {
+            fake.stop(0)
+        }
     }
 
     @Test

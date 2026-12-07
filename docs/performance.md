@@ -83,9 +83,12 @@ this report quotes.
 
 One setting changed, in pull request #26: the connection now opens with
 `synchronous=NORMAL` and a five second `busy_timeout` instead of SQLite's default
-`synchronous=FULL`. `NORMAL` keeps the database consistent and only risks the
-last transaction if the machine loses power, which is the trade a service like
-this one should make for a 4.5 per cent write improvement.
+`synchronous=FULL`. With the rollback journal used here, `NORMAL` does not flush on
+every commit, which buys the write improvement at a price: a power loss in the wrong
+moment leaves a small but non-zero chance that the database itself is damaged, where
+`FULL` guarantees that only the last transaction can be lost. That trade was accepted
+for a personal reading list on one machine, and it is stated here rather than implied
+away.
 
 The alternative was measured and rejected. Write-ahead logging, which SQLite
 documentation recommends for concurrent readers and writers, made every operation

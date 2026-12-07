@@ -113,9 +113,23 @@ class KtorBookApi(
             throw ClientFailure.NotReachable(baseUrl)
         }
 
+    /**
+     * Reads the body of a successful answer.
+     *
+     * A 2xx answer whose body does not match the contract is a body this client cannot read, not a
+     * service that failed to answer: reporting it as unreachable would send the person at the
+     * terminal looking for a server that is running and answering. The distinction is what the three
+     * exit codes exist for.
+     */
     private suspend inline fun <reified T> read(response: HttpResponse): T {
         ensureSuccess(response)
-        return response.body()
+        return try {
+            response.body()
+        } catch (interrupted: CancellationException) {
+            throw interrupted
+        } catch (unreadable: Exception) {
+            throw ClientFailure.Unreadable(response.status.value)
+        }
     }
 
     private suspend fun ensureSuccess(response: HttpResponse) {

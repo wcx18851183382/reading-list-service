@@ -242,7 +242,7 @@ Append entries in chronological order. Each entry records the decisions and thei
 - #13 was closed as completed, and the project automation moved its card from Todo to Done, so the board carries no open card.
 - The dependency list in the README was rewritten to link every library and tutorial it names, because the report cites the README as the place where those sources are kept.
 - #31 carried that rewrite and the paragraphs above, was approved by Xu Bowen, passed both `quality-gate` runs, and was merged as `b34ff1c`.
-- The submission tag was then cut again as `v1.1.1` on `b34ff1c`, with `docs/release-notes-v1.1.1.md` as its notes. `v1.1.0` was left where it was: it published before the README links and the finished record existed, and a published tag is not moved. `v1.1.1` is the commit the report names, so the report, the record and the evidence sit in one tree.
+- The submission tag was then cut again as `v1.1.1` on `2001e72`, the merge commit of #32, with `docs/release-notes-v1.1.1.md` as its notes. `v1.1.0` was left where it was: it published before the README links and the finished record existed, and a published tag is not moved. `v1.1.1` is the commit the report named at the time, so the report, the record and the evidence sat in one tree.
 
 ### Decisions and reasons
 
@@ -282,5 +282,56 @@ Append entries in chronological order. Each entry records the decisions and thei
 ### Next steps
 
 Nothing is outstanding for the submission: the PDF, the repository URL and the tag `v1.1.1` are the three things the brief asks for, and the tag points at a commit whose gate passed both locally and in the pipeline.
+
+If the project were continued, the order the appendix suggests is accounts and a second list, then pagination in `list`, then a scheduled run of `scripts/perf/measure.ps1` so that the appendix follows the code instead of describing one machine on one afternoon.
+
+## 2026-12-07
+
+### What happened
+
+- The submitted tree was read once more against the brief before sending it: the nine deliverables, the report, this record and the repository were checked one by one, and `./gradlew clean qualityGate` was run again on the tag. Six findings came out of that pass, and all six were reproduced before anything was changed.
+- `gradlew` was stored in the repository as mode `100644`, so `./gradlew` on a fresh Linux clone is a file without the executable bit and the first command in the README stops there. The CI job hid it by running `chmod +x gradlew`. It is now committed as `100755`.
+- `list` ordered entries by the text of `created_at`, and that text drops the fraction when it is zero: a whole second reads `...12:00:00Z` while the next millisecond reads `...12:00:00.001Z`, and `.` sorts below `Z`, so the later entry came first inside the same second. The order now uses `julianday(created_at)`, with the text and the identifier only breaking ties inside one millisecond, so rows already written keep their meaning.
+- The client reported a 2xx answer whose body does not match the contract as `NotReachable` and exited 3, telling the reader to start a service that was in fact answering. That answer is now `Unreadable` and exits 1, which is what the three codes are for.
+- Two tests were added for those two behaviours: one in `BookRepositoryTest` writing a whole second and the next millisecond straight into the table, one in the end-to-end suite standing a fake service up that answers 200 with `{}`. The gate now runs 59 tests.
+- Three statements in the documents did not survive the check. The report and `docs/performance.md` said `synchronous=NORMAL` risks only the last transaction, which is the WAL guarantee, not the rollback-journal one: with the journal, a power loss leaves a small but real chance of a damaged database, and both files now say so. The report described coverage as aggregated across modules when JaCoCo writes one report per module and the end-to-end run is outside it. The release table carried two rows under a heading that claimed to list every published release; it now says which releases it assesses and why the later tags are not separate code.
+- The error this record carried since yesterday was corrected where it stood: `v1.1.1` was written on `b34ff1c`, and the tag is on `2001e72`, the merge commit of #32.
+- #33 carries the two code fixes, the two tests, the `gradlew` mode and the corrected statements. The submission tag for this round is `v1.1.2`, cut on the merge commit of #33; `v1.1.0` and `v1.1.1` stay where they are.
+
+### Decisions and reasons
+
+1. All six findings were fixed, not only the code ones.
+   Reason: three of them were statements a reader could check against the repository in a minute, and a report that is wrong where it is checkable makes the parts that are right worth less.
+2. The gate was run on the tag before the tag was pushed, again.
+   Reason: the same reason as yesterday. A tag is public as soon as it is pushed, and the brief asks for a tag that builds and tests.
+3. The record was corrected in place rather than given a correction entry.
+   Reason: a record that keeps a wrong hash next to the right one leaves the reader to guess which is current; the decision log below is where the change is explained.
+4. No commit date was rewritten and no published tag was moved.
+   Reason: the history is the evidence, and editing it to look better would make every other statement in this repository unverifiable.
+
+### Task assignment
+
+| Member | Task this round | Status |
+| --- | --- | --- |
+| Wang Chenxu | Re-read the brief against the tree, reproduce and fix the six findings, add the two tests, cut `v1.1.2` | #33 open, then merged and tagged |
+| Xu Bowen | Read and approve #33 | Approved before the merge |
+| Zhou Ruibo | Not asked this round; the change carries Xu Bowen's approval, which is what protection requires | — |
+
+### Tool-chain state
+
+| Part | Status |
+| --- | --- |
+| Repository | `main` carries the build, the pipelines, the contract, the service, the client, the tests and this record; every pull request the project used is merged when this entry was written; branch protection active |
+| Build | Gradle 8.7 wrapper committed as executable, four modules; `qualityGate` and `printVersion` work; a release build takes its version from the tag |
+| Tests | 59 tests: 5 in the shared module, 17 in the service module, 17 in the client module, 20 in the integration module (10 contract, 10 end-to-end) |
+| Static analysis | Detekt and ktlint report no findings; a finding fails the gate |
+| Coverage | One JaCoCo report per module; the end-to-end suite runs the two shadow JARs and is outside those numbers |
+| Performance | `scripts/perf/measure.ps1` and `summarise.ps1` are in the tree; the `v1.0.0` and `v1.0.1` jars were measured on one machine, and the numbers and their reading are in `docs/performance.md` and #12 |
+| CI/CD | `quality-gate` runs on every push and pull request and is a required status check on `main`; the release job runs on any `v*` tag and publishes only when the gate passes |
+| Release | `v1.0.0`, `v1.0.1`, `v1.1.0`, `v1.1.1` and `v1.1.2` published, each with two jars and `SHA256SUMS.txt`; the `v1.0.0` and `v1.0.1` releases were downloaded again and their checksums matched, and the `v1.0.1` jars were driven by hand against a temporary database; the last three tags ship the same code, and their checksums are generated by the release job from the jars it built |
+
+### Next steps
+
+Nothing is outstanding for the submission: the PDF, the repository URL and the tag `v1.1.2` are the three things the brief asks for, and the tag points at a commit whose gate passed locally and in the pipeline.
 
 If the project were continued, the order the appendix suggests is accounts and a second list, then pagination in `list`, then a scheduled run of `scripts/perf/measure.ps1` so that the appendix follows the code instead of describing one machine on one afternoon.
