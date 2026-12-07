@@ -93,10 +93,12 @@ The table mirrors the contract. The service assigns `id` and `created_at`; the c
 the two columns the contract treats as the creation identity. It does not serve the list order
 itself: the stamp is stored as `Instant.toString()`, which leaves the fraction off when it is zero,
 so the text sorts a whole second after the next millisecond, and SQLite's own `julianday()` keeps
-milliseconds and cannot separate two stamps closer than that. The order is therefore computed from
-the stamp with the fraction padded to nine digits, and the list sorts in memory. That is the honest
-cost of the comparison for a personal reading list; fixed-width stamps in their own column would be
-the change to make if the list ever grew large enough for it to matter.
+milliseconds and cannot separate two stamps closer than that. The order is therefore built in the
+query out of the text itself: the part up to the second, then the fraction padded to nine digits,
+which compares in true time order. That expression cannot use the index on `(created_at, id)`, so
+the list is sorted by SQLite rather than read in index order, which is the honest price for a
+personal reading list; a second column holding a fixed-width stamp would be the change to make if
+the list ever grew large enough for it to matter.
 
 Persistence is isolated in `BookRepository`, which knows nothing about HTTP. It receives validated
 fields and returns domain objects. Validation lives in the routing layer (`Application.kt`), so the
