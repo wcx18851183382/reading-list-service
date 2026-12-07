@@ -161,6 +161,29 @@ class ContractTest {
     }
 
     @Test
+    fun `an identifier that is not a UUID is refused as a bad request rather than as a missing entry`() {
+        val malformed = "not-a-uuid"
+
+        mapOf(
+            "GET" to http.get("/books/$malformed"),
+            "PUT" to http.put("/books/$malformed", input()),
+            "DELETE" to http.delete("/books/$malformed"),
+        ).forEach { (method, answer) ->
+            assertEquals(
+                400,
+                answer.status,
+                "$method /books/{id} with an identifier that is not a UUID answered ${answer.status}: ${answer.body}",
+            )
+            assertErrorShape(answer)
+            val details = answer.json().jsonObject["details"]?.jsonArray?.map { it.jsonPrimitive.content }.orEmpty()
+            assertTrue(
+                details.any { it.contains("UUID") },
+                "$method /books/{id} refused the identifier without naming the rule it broke: ${answer.body}",
+            )
+        }
+    }
+
+    @Test
     fun `a creation names the new entry in the header the contract declares`() {
         val answer = http.post("/books", input())
 

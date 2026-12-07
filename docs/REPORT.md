@@ -4,7 +4,7 @@
 **Assignment:** CA2 — Team Assignment  
 **Repository:** <https://github.com/wcx18851183382/reading-list-service>  
 **Measured release:** v1.0.1 (the second of the two releases benchmarked in §4.3)
-**Submission tag:** v1.1.4 (the tagged build this report reproduces)
+**Submission tag:** v1.1.5 (the tagged build this report reproduces)
 
 | Member | GitHub account | Main area |
 | --- | --- | --- |
@@ -244,14 +244,14 @@ of this report. No generated content is presented as unaided individual authorsh
 
 ### 4.1 What the gate actually runs
 
-The quality gate runs **71 tests**:
+The quality gate runs **72 tests**:
 
 | Suite | Tests | What it proves |
 | --- | --- | --- |
 | `shared` model | 7 | Serialisation and enum behaviour |
 | `service` | 22 | Persistence against SQLite and validation rules |
 | `client` | 22 | Argument parsing, rendering, error mapping, exit codes |
-| contract | 10 | The running service satisfies `docs/api/openapi.yaml` |
+| contract | 11 | The running service satisfies `docs/api/openapi.yaml` |
 | end-to-end | 10 | The shipped JARs work as a user drives them |
 
 The end-to-end suite includes a restart test: an entry is added, the service process is stopped and
@@ -273,15 +273,19 @@ their JARs match the ones below and each release carries its own `SHA256SUMS.txt
 release job. The later tags do change behaviour. `v1.1.2` ordered `list` by the timestamp value and
 made an answer the client cannot parse exit 1 instead of 3. `v1.1.3` replaced that order with one
 that also holds below a millisecond, and fixed the measurement script so a JAR sitting in a folder
-whose path contains a space starts. `v1.1.4`, the submission tag, changes no production code: it
-carries the edge-case tests that take the suite from 60 to 71, the documentation corrections that
-follow from them, and the `400` response now declared for a malformed identifier, which the service
-already returned. Its JARs are therefore newer than the two measured here, and the performance
-figures below describe `v1.0.0` and `v1.0.1` rather than the submission build.
+whose path contains a space starts. `v1.1.4` changes no production code either: it carries the
+edge-case tests that take the suite from 60 to 71, the documentation corrections that follow from
+them, and the `400` response now declared for a malformed identifier, which the service already
+returned. `v1.1.5`, the submission tag, applies the last review without touching production code:
+the two rendering assertions now read the value in the rating column instead of looking for a dash
+anywhere in the line, the contract suite drives an identifier that is not a UUID and requires the
+`400` the contract declares, and the record closes the `v1.1.4` tag update. Its JARs are therefore
+newer than the two measured here, and the performance figures below describe `v1.0.0` and `v1.0.1`
+rather than the submission build.
 
 The release, the gate run and the board are one click each: the
-[v1.1.4 release page](https://github.com/wcx18851183382/reading-list-service/releases/tag/v1.1.4),
-[the release workflow run that publishes it](https://github.com/wcx18851183382/reading-list-service/actions/workflows/release.yml?query=tag%3Av1.1.4),
+[v1.1.5 release page](https://github.com/wcx18851183382/reading-list-service/releases/tag/v1.1.5),
+[the release workflow run that publishes it](https://github.com/wcx18851183382/reading-list-service/actions/workflows/release.yml?query=tag%3Av1.1.5),
 and [the project board](https://github.com/users/wcx18851183382/projects/3/views/1).
 
 | Release | Service JAR | Client JAR | Checksums | Notes |
@@ -411,9 +415,9 @@ including the instruction example that did not match the service, in `docs/relea
 ```text
 git clone https://github.com/wcx18851183382/reading-list-service.git
 cd reading-list-service
-git checkout v1.1.4
+git checkout v1.1.5
 ./gradlew clean qualityGate
-./gradlew :service:shadowJar :client:shadowJar -PreleaseVersion=1.1.4
+./gradlew :service:shadowJar :client:shadowJar -PreleaseVersion=1.1.5
 ```
 
 The first three lines matter on a fresh Linux machine: `gradlew` is committed with the executable
@@ -423,8 +427,8 @@ rather than whatever `main` has moved on to.
 Run the service and client:
 
 ```text
-java -jar service/build/libs/reading-list-service-1.1.4.jar
-java -jar client/build/libs/reading-list-client-1.1.4.jar list
+java -jar service/build/libs/reading-list-service-1.1.5.jar
+java -jar client/build/libs/reading-list-client-1.1.5.jar list
 ```
 
 Reproduce the performance measurement with the released JARs:
