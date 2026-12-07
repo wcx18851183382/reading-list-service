@@ -289,7 +289,7 @@ If the project were continued, the order the appendix suggests is accounts and a
 
 ### What happened
 
-- The submitted tree was read once more against the brief before sending it: the nine deliverables, the report, this record and the repository were checked one by one, and `./gradlew clean qualityGate` was run again on the tag. Six findings came out of that pass, and all six were reproduced before anything was changed.
+- The submitted tree was read once more against the brief before sending it: the nine deliverables, the report, this record and the repository were checked one by one, and `./gradlew clean qualityGate` was run again on the change. Six findings came out of that pass, and all six were reproduced before anything was changed.
 - `gradlew` was stored in the repository as mode `100644`, so `./gradlew` on a fresh Linux clone is a file without the executable bit and the first command in the README stops there. The CI job hid it by running `chmod +x gradlew`. It is now committed as `100755`.
 - `list` ordered entries by the text of `created_at`, and that text drops the fraction when it is zero: a whole second reads `...12:00:00Z` while the next millisecond reads `...12:00:00.001Z`, and `.` sorts below `Z`, so the later entry came first inside the same second. The order now uses `julianday(created_at)`, with the text and the identifier only breaking ties inside one millisecond, so rows already written keep their meaning.
 - The client reported a 2xx answer whose body does not match the contract as `NotReachable` and exited 3, telling the reader to start a service that was in fact answering. That answer is now `Unreadable` and exits 1, which is what the three codes are for.
@@ -297,6 +297,7 @@ If the project were continued, the order the appendix suggests is accounts and a
 - Three statements in the documents did not survive the check. The report and `docs/performance.md` said `synchronous=NORMAL` risks only the last transaction, which is the WAL guarantee, not the rollback-journal one: with the journal, a power loss leaves a small but real chance of a damaged database, and both files now say so. The report described coverage as aggregated across modules when JaCoCo writes one report per module and the end-to-end run is outside it. The release table carried two rows under a heading that claimed to list every published release; it now says which releases it assesses and why the later tags are not separate code.
 - The error this record carried since yesterday was corrected where it stood: `v1.1.1` was written on `b34ff1c`, and the tag is on `2001e72`, the merge commit of #32.
 - #33 carries the two code fixes, the two tests, the `gradlew` mode and the corrected statements. The submission tag for this round is `v1.1.2`, cut on the merge commit of #33; `v1.1.0` and `v1.1.1` stay where they are.
+- #33 was merged once both reviewers had approved it, at `ff63583`. `v1.1.2` was cut on that commit and pushed, the release job ran the gate on it and published `Reading List Service 1.1.2` with `reading-list-service-1.1.2.jar`, `reading-list-client-1.1.2.jar` and `SHA256SUMS.txt`. The two hashes in that file are `7cfddfb4a389e76c201ac227770af438f2f9a45dde5110740d65066cf7591970` for the service jar and `dce3fbb733d2449f240704c0d33a8cde7ea458e8e0d3d0d3f86907c4b1cb5672` for the client jar, written here so a download can be checked without opening the release page.
 
 ### Decisions and reasons
 
@@ -313,7 +314,7 @@ If the project were continued, the order the appendix suggests is accounts and a
 
 | Member | Task this round | Status |
 | --- | --- | --- |
-| Wang Chenxu | Re-read the brief against the tree, reproduce and fix the six findings, add the two tests, cut `v1.1.2` | #33 open, then merged and tagged |
+| Wang Chenxu | Re-read the brief against the tree, reproduce and fix the six findings, add the two tests, cut `v1.1.2` | #33 merged at `ff63583`, tag `v1.1.2` pushed, release published |
 | Xu Bowen | Read and approve #33 | Approved before the merge |
 | Zhou Ruibo | Not asked this round; the change carries Xu Bowen's approval, which is what protection requires | — |
 
@@ -328,7 +329,7 @@ If the project were continued, the order the appendix suggests is accounts and a
 | Coverage | One JaCoCo report per module; the end-to-end suite runs the two shadow JARs and is outside those numbers |
 | Performance | `scripts/perf/measure.ps1` and `summarise.ps1` are in the tree; the `v1.0.0` and `v1.0.1` jars were measured on one machine, and the numbers and their reading are in `docs/performance.md` and #12 |
 | CI/CD | `quality-gate` runs on every push and pull request and is a required status check on `main`; the release job runs on any `v*` tag and publishes only when the gate passes |
-| Release | `v1.0.0`, `v1.0.1`, `v1.1.0`, `v1.1.1` and `v1.1.2` published, each with two jars and `SHA256SUMS.txt`; the `v1.0.0` and `v1.0.1` releases were downloaded again and their checksums matched, and the `v1.0.1` jars were driven by hand against a temporary database; the last three tags ship the same code, and their checksums are generated by the release job from the jars it built |
+| Release | `v1.0.0`, `v1.0.1`, `v1.1.0`, `v1.1.1` and `v1.1.2` published, each with two jars and `SHA256SUMS.txt`; the `v1.0.0` and `v1.0.1` releases were downloaded again and their checksums matched, and the `v1.0.1` jars were driven by hand against a temporary database; `v1.1.0` and `v1.1.1` carry the same code and differ only in documents, while `v1.1.2` is the first tag that carries the two behaviour fixes; `v1.1.2` was published by the release job after the gate passed on `ff63583`, and its two hashes are recorded in the entry above |
 
 ### Next steps
 
