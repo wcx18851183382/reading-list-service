@@ -30,9 +30,12 @@ class RenderingTest {
     }
 
     @Test
-    fun `an unrated book shows a dash instead of a rating`() {
-        val unrated = book.copy(rating = null)
-        assertTrue(renderTable(listOf(unrated)).contains("-"))
+    fun `the rating column holds the dash for an unrated book and the number for a rated one`() {
+        val unratedRow = renderTable(listOf(book.copy(rating = null))).lines()[1]
+        assertEquals("-", unratedRow.substringAfterLast("  ").trim())
+
+        val ratedRow = renderTable(listOf(book)).lines()[1]
+        assertEquals(book.rating.toString(), ratedRow.substringAfterLast("  ").trim())
     }
 
     @Test
@@ -71,10 +74,11 @@ class RenderingTest {
     }
 
     @Test
-    fun `the detail view shows a dash when there is no rating`() {
-        val unrated = book.copy(rating = null)
+    fun `the detail view spells out the dash when there is no rating`() {
+        val unrated = renderBook(book.copy(rating = null)).lines()
 
-        assertTrue(renderBook(unrated).contains("-"))
+        assertEquals("rating: -", unrated.single { it.startsWith("rating: ") })
+        assertEquals("rating: ${book.rating}", renderBook(book).lines().single { it.startsWith("rating: ") })
     }
 
     @Test
