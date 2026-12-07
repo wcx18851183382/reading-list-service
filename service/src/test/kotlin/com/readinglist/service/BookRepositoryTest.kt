@@ -40,6 +40,27 @@ class BookRepositoryTest {
         rating: Int? = null,
     ) = BookInput(title = title, author = author, status = status, rating = rating)
 
+    /** Writes a row straight into the table so the stored stamp is exactly [createdAt]. */
+    private fun insertStamp(
+        id: String,
+        title: String,
+        createdAt: String,
+    ) {
+        dataSource.connection.use { connection ->
+            connection.prepareStatement(
+                """
+                INSERT INTO books (id, title, author, status, rating, created_at)
+                VALUES (?, ?, 'Author', 'TO_READ', NULL, ?)
+                """.trimIndent(),
+            ).use { statement ->
+                statement.setString(1, id)
+                statement.setString(2, title)
+                statement.setString(3, createdAt)
+                statement.executeUpdate()
+            }
+        }
+    }
+
     @Test
     fun `create assigns an id and a creation time and stores the supplied fields`() {
         val book = repository.create(input(status = BookStatus.READING, rating = 4))
@@ -66,26 +87,31 @@ class BookRepositoryTest {
     }
 
     @Test
-    fun `list keeps a whole-second stamp before the sub-second one written after it`() {
+    fun `list keeps a whole-second stamp before the next millisecond`() {
         // Two rows written in the same second. The whole second is stored without a fraction
         // ("...:00Z") and the next millisecond with one ("...:00.001Z"), which sorts the wrong way
         // as text because '.' is below 'Z'. Written straight to the table so the stamps are exact.
-        dataSource.connection.use { connection ->
-            connection.createStatement().use { statement ->
-                statement.executeUpdate(
-                    """
-                    INSERT INTO books (id, title, author, status, rating, created_at) VALUES
-                        ('00000000-0000-0000-0000-000000000001', 'Whole second', 'Author',
-                         'TO_READ', NULL, '2026-12-06T12:00:00Z'),
-                        ('00000000-0000-0000-0000-000000000002', 'Sub second', 'Author',
-                         'TO_READ', NULL, '2026-12-06T12:00:00.001Z')
-                    """.trimIndent(),
-                )
-            }
-        }
+        insertStamp("00000000-0000-0000-0000-000000000001", "Whole second", "2026-12-06T12:00:00Z")
+        insertStamp("00000000-0000-0000-0000-000000000002", "Sub second", "2026-12-06T12:00:00.001Z")
 
         assertEquals(
             listOf("Whole second", "Sub second"),
+            repository.list().map { it.title },
+        )
+    }
+
+    @Test
+    fun `list keeps a whole-second stamp before a tenth of a millisecond`() {
+        // The boundary the first fix missed. SQLite's julianday() keeps milliseconds and answers
+        // the same value for 12:00:00.0001Z and 12:00:00Z, so the tie fell back to the text and
+        // the later row came first. The fraction is now padded to nine digits and compared as
+        // text, which holds at every width Instant.toString() can produce.
+        insertStamp("00000000-0000-0000-0000-000000000001", "Whole second", "2026-12-06T12:00:00Z")
+        insertStamp("00000000-0000-0000-0000-000000000003", "Microsecond", "2026-12-06T12:00:00.000001Z")
+        insertStamp("00000000-0000-0000-0000-000000000002", "Tenth of a millisecond", "2026-12-06T12:00:00.0001Z")
+
+        assertEquals(
+            listOf("Whole second", "Microsecond", "Tenth of a millisecond"),
             repository.list().map { it.title },
         )
     }

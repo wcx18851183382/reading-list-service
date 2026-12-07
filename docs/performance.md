@@ -33,7 +33,18 @@ at a time, over the loopback interface. The measurement environment:
 
 The CSVs are `perf-18081.csv` and `perf-18082.csv`. They are excluded by
 `.gitignore` because a run's output is an input to a measurement, not part of the
-tree; the numbers below are what `summarise.ps1` printed from them.
+tree, so they are not in the repository; the numbers below are what
+`summarise.ps1` printed from them.
+
+Where the table comes from: it was produced on Xu Bowen's machine, and the six
+summary rows and the machine are in issue #12
+(https://github.com/wcx18851183382/reading-list-service/issues/12). The raw CSVs
+behind those rows were not kept. The same two jars were measured again on the
+lead's machine with the script in this repository, and `create` came out at
+7.80 → 6.88 ms on the mean where the table has 4.70 → 4.49 ms; the levels follow
+the hardware, the direction does not. The three commands under Reproduce settle
+the question on any machine, which is why the script is in the repository and the
+CSVs are not.
 
 ## What it showed
 
@@ -124,4 +135,7 @@ powershell -ExecutionPolicy Bypass -File scripts/perf/summarise.ps1 perf-18081.c
 ```
 
 The first two lines write `perf-18081.csv` and `perf-18082.csv` where they are
-run; the third prints the six lines that the table above is built from.
+run; the third prints the six lines that the table above is built from. The script
+quotes the jar path it passes to `java`, so a folder whose name contains a space
+works, and it clears the Windows PowerShell 5.1 synchronization context that would
+otherwise deadlock the measuring calls.
