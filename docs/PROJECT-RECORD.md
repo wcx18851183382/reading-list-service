@@ -337,11 +337,11 @@ If the project were continued, the order the appendix suggests is accounts and a
 | Coverage | One JaCoCo report per module; the end-to-end suite runs the two shadow JARs and is outside those numbers |
 | Performance | `scripts/perf/measure.ps1` and `summarise.ps1` are in the tree; the `v1.0.0` and `v1.0.1` jars were measured on one machine, and the numbers and their reading are in `docs/performance.md` and #12 |
 | CI/CD | `quality-gate` runs on every push and pull request and is a required status check on `main`; the release job runs on any `v*` tag and publishes only when the gate passes |
-| Release | `v1.0.0`, `v1.0.1`, `v1.1.0`, `v1.1.1`, `v1.1.2` and `v1.1.3` published, each with two jars and `SHA256SUMS.txt`; the `v1.0.0` and `v1.0.1` releases were downloaded again and their checksums matched, and the `v1.0.1` jars were driven by hand against a temporary database; `v1.1.0` and `v1.1.1` carry the same code and differ only in documents, while `v1.1.2` is the first tag that carries the two behaviour fixes; `v1.1.2` was published by the release job after the gate passed on `ff63583`, and its two hashes are recorded in the entry above; `v1.1.3` is cut on `33416ae`, the merge commit of #35, and carries the corrected ordering, the quoted jar path and the aligned documents; the gate passed on `33416ae` locally and again in the release job, which published `reading-list-service-1.1.3.jar` (`1de2d57d1d746b19f8690b4c214e66c3d1da89fa9fb291bb30aa4522d5bf1ea1`) and `reading-list-client-1.1.3.jar` (`23fc89bcbbc26f49699388ad2bd4f8c79b996d526a58dff2ff7fbe05e47376f4`) |
+| Release | `v1.0.0`, `v1.0.1`, `v1.1.0`, `v1.1.1`, `v1.1.2`, `v1.1.3` and `v1.1.4` published, each with two jars and `SHA256SUMS.txt`; the `v1.0.0` and `v1.0.1` releases were downloaded again and their checksums matched, and the `v1.0.1` jars were driven by hand against a temporary database; `v1.1.0` and `v1.1.1` carry the same code and differ only in documents, while `v1.1.2` is the first tag that carries the two behaviour fixes; `v1.1.2` was published by the release job after the gate passed on `ff63583`, and its two hashes are recorded in the entry above; `v1.1.3` is cut on `33416ae`, the merge commit of #35, and carries the corrected ordering, the quoted jar path and the aligned documents; the gate passed on `33416ae` locally and again in the release job, which published `reading-list-service-1.1.3.jar` (`1de2d57d1d746b19f8690b4c214e66c3d1da89fa9fb291bb30aa4522d5bf1ea1`) and `reading-list-client-1.1.3.jar` (`23fc89bcbbc26f49699388ad2bd4f8c79b996d526a58dff2ff7fbe05e47376f4`); `v1.1.4` is cut on the merge commit of the change that moves the report to the 71-test suite, adds no production code, and is the tag this submission names |
 
 ### Next steps
 
-Nothing is outstanding for the submission: the PDF, the repository URL and the tag `v1.1.3` are the three things the brief asks for, and the tag points at a commit whose gate passed locally and in the pipeline.
+Nothing is outstanding for the submission: the PDF, the repository URL and the tag `v1.1.4` are the three things the brief asks for, and the tag points at a commit whose gate passed locally and in the pipeline.
 
 If the project were continued, the order the appendix suggests is accounts and a second list, then pagination in `list`, then a scheduled run of `scripts/perf/measure.ps1` so that the appendix follows the code instead of describing one machine on one afternoon.
 
@@ -351,12 +351,15 @@ If the project were continued, the order the appendix suggests is accounts and a
 
 - A follow-up pull request added edge-case unit tests without changing production code. The `shared` module covers an error response with its details round-tripping through JSON and deserialization of the three contract statuses; the service validation rejects a blank-only author and accepts title and author at the exact length limits; the repository lists an empty database and persists a null rating on create; the client rendering keeps multi-row order, shows the dash for a missing rating, carries every book in the JSON list, and names the removed identifier in the deleted JSON; the unreadable-answer failure names the status it could not read.
 - The local `qualityGate` passes: 71 tests (7 shared, 22 service, 22 client, 20 integration: 10 contract, 10 end-to-end), with detekt and ktlint reporting no findings.
+- The follow-up work reached `main` through four pull requests, each approved before it was merged: #37 (the edge-case tests, approved by Wang Chenxu), #38 (the `shared` count, approved by Wang Chenxu and Zhou Ruibo), #39 (the `400` response declared for a malformed identifier, which the service already returned, approved by Zhou Ruibo) and #40 (the performance reproduction and the release wording, approved by Wang Chenxu and Zhou Ruibo).
+- The submission tag moves to `v1.1.4`, cut on the merge commit of #40, because the report now describes a 71-test suite and `v1.1.3` carries 60; leaving the report on `v1.1.3` would have meant a PDF that does not match the tag it names.
 
 ### Task assignment
 
 | Member | Task this round | Status |
 | --- | --- | --- |
-| Xu Bowen | Add the edge-case unit tests and align the report and README counts | In review |
+| Xu Bowen | Add the edge-case unit tests and align the report and README counts | Merged as #37, with the count corrections in #38 and #40 |
+| Wang Chenxu | Move the submission tag to `v1.1.4`, re-export the report, check the reproduction block | In progress |
 
 ### Tool-chain state
 
