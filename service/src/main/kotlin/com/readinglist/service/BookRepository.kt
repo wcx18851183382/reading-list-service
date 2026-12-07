@@ -61,10 +61,22 @@ class BookRepository(private val dataSource: DataSource) {
         return book
     }
 
+    /**
+     * Entries in creation order.
+     *
+     * The timestamps are stored as the text of `Instant.toString()`, which leaves the fraction off
+     * when it is zero: a whole second reads `...12:00:00Z` while the next millisecond reads
+     * `...12:00:00.001Z`. Compared as text, `.` sorts before `Z`, so the later entry would come
+     * first. The order therefore uses the value SQLite parses out of the stamp, and the text and the
+     * identifier only break ties inside the same millisecond.
+     */
     fun list(): List<Book> =
         dataSource.connection.use { connection ->
             connection.prepareStatement(
-                "SELECT id, title, author, status, rating, created_at FROM books ORDER BY created_at ASC, id ASC",
+                """
+                SELECT id, title, author, status, rating, created_at FROM books
+                ORDER BY julianday(created_at) ASC, created_at ASC, id ASC
+                """.trimIndent(),
             ).use { statement ->
                 statement.executeQuery().mapToBooks()
             }

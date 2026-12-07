@@ -66,6 +66,31 @@ class BookRepositoryTest {
     }
 
     @Test
+    fun `list keeps a whole-second stamp before the sub-second one written after it`() {
+        // Two rows written in the same second. The whole second is stored without a fraction
+        // ("...:00Z") and the next millisecond with one ("...:00.001Z"), which sorts the wrong way
+        // as text because '.' is below 'Z'. Written straight to the table so the stamps are exact.
+        dataSource.connection.use { connection ->
+            connection.createStatement().use { statement ->
+                statement.executeUpdate(
+                    """
+                    INSERT INTO books (id, title, author, status, rating, created_at) VALUES
+                        ('00000000-0000-0000-0000-000000000001', 'Whole second', 'Author',
+                         'TO_READ', NULL, '2026-12-06T12:00:00Z'),
+                        ('00000000-0000-0000-0000-000000000002', 'Sub second', 'Author',
+                         'TO_READ', NULL, '2026-12-06T12:00:00.001Z')
+                    """.trimIndent(),
+                )
+            }
+        }
+
+        assertEquals(
+            listOf("Whole second", "Sub second"),
+            repository.list().map { it.title },
+        )
+    }
+
+    @Test
     fun `get returns the entry or null`() {
         val created = repository.create(input(title = "Clean Code"))
 
