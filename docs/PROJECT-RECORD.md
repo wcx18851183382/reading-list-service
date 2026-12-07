@@ -303,6 +303,7 @@ If the project were continued, the order the appendix suggests is accounts and a
 - The report carried two counts for one suite: page 2 said sixteen service tests where section 4.1 said seventeen, and the copy inside the `v1.1.2` tag still said the submission jars were byte-identical to the older pair, which the report outside the tag had already stopped saying. The count is now stated once and correctly, and the release paragraph names `v1.1.3` as the tag this report describes.
 - This record contradicted itself about #33: the entry said it was merged once both reviewers had approved it, while the task table said one of them had not been asked. The pull request shows approvals from `Emr123-vs` and `xubowen1234`, and the table now says so.
 - The change that carries these four corrections is one pull request. The tag for this round becomes `v1.1.3`, cut on its merge commit: the ordering it corrects is behaviour, so it needs a tag of its own, and `v1.1.0`, `v1.1.1` and `v1.1.2` stay where they are.
+- Re-reading the notes and the report before asking for review turned up two more statements to correct in the same change: the `v1.1.3` notes counted the five earlier tags as four, and section 2.3 said the list sorts in memory where the order is in fact computed in the query. Both are corrected here rather than left to a further round.
 
 ### Decisions and reasons
 
