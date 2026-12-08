@@ -337,7 +337,7 @@ If the project were continued, the order the appendix suggests is accounts and a
 | Coverage | One JaCoCo report per module; the end-to-end suite runs the two shadow JARs and is outside those numbers |
 | Performance | `scripts/perf/measure.ps1` and `summarise.ps1` are in the tree; the `v1.0.0` and `v1.0.1` jars were measured on one machine, and the numbers and their reading are in `docs/performance.md` and #12 |
 | CI/CD | `quality-gate` runs on every push and pull request and is a required status check on `main`; the release job runs on any `v*` tag and publishes only when the gate passes |
-| Release | `v1.0.0`, `v1.0.1`, `v1.1.0`, `v1.1.1`, `v1.1.2`, `v1.1.3` and `v1.1.4` published, each with two jars and `SHA256SUMS.txt`; the `v1.0.0` and `v1.0.1` releases were downloaded again and their checksums matched, and the `v1.0.1` jars were driven by hand against a temporary database; `v1.1.0` and `v1.1.1` carry the same code and differ only in documents, while `v1.1.2` is the first tag that carries the two behaviour fixes; `v1.1.2` was published by the release job after the gate passed on `ff63583`, and its two hashes are recorded in the entry above; `v1.1.3` is cut on `33416ae`, the merge commit of #35, and carries the corrected ordering, the quoted jar path and the aligned documents; the gate passed on `33416ae` locally and again in the release job, which published `reading-list-service-1.1.3.jar` (`1de2d57d1d746b19f8690b4c214e66c3d1da89fa9fb291bb30aa4522d5bf1ea1`) and `reading-list-client-1.1.3.jar` (`23fc89bcbbc26f49699388ad2bd4f8c79b996d526a58dff2ff7fbe05e47376f4`); `v1.1.4` is cut on `96d652d`, the merge commit of #41, adds no production code, and is the tag this submission names; its release job published `reading-list-service-1.1.4.jar` (`4a79318498e9597f82d39073dac166ce68f6c8708bf71c17f49ae33455583463`) and `reading-list-client-1.1.4.jar` (`89fdabe6f8073e509869cd55470021f8a0eff63c34ff2bcc152e232b0171df53`) |
+| Release | `v1.0.0`, `v1.0.1`, `v1.1.0`, `v1.1.1`, `v1.1.2`, `v1.1.3` and `v1.1.4` published, each with two jars and `SHA256SUMS.txt`; the `v1.0.0` and `v1.0.1` releases were downloaded again and their checksums matched, and the `v1.0.1` jars were driven by hand against a temporary database; `v1.1.0` and `v1.1.1` carry the same code and differ only in documents, while `v1.1.2` is the first tag that carries the two behaviour fixes; `v1.1.2` was published by the release job after the gate passed on `ff63583`, and its two hashes are recorded in the entry above; `v1.1.3` is cut on `33416ae`, the merge commit of #35, and carries the corrected ordering, the quoted jar path and the aligned documents; the gate passed on `33416ae` locally and again in the release job, which published `reading-list-service-1.1.3.jar` (`1de2d57d1d746b19f8690b4c214e66c3d1da89fa9fb291bb30aa4522d5bf1ea1`) and `reading-list-client-1.1.3.jar` (`23fc89bcbbc26f49699388ad2bd4f8c79b996d526a58dff2ff7fbe05e47376f4`); `v1.1.4` is cut on `96d652d`, the merge commit of #41, adds no production code, and its release job published `reading-list-service-1.1.4.jar` (`4a79318498e9597f82d39073dac166ce68f6c8708bf71c17f49ae33455583463`) and `reading-list-client-1.1.4.jar` (`89fdabe6f8073e509869cd55470021f8a0eff63c34ff2bcc152e232b0171df53`); `v1.1.5` is cut on `25d58bf`, the merge commit of #42, also adds no production code, and its release job published `reading-list-service-1.1.5.jar` (`54b3d7ad4477bab8d1d7df6b5210ead77798938eaa6e303d9d42469ff25d4b1e`) and `reading-list-client-1.1.5.jar` (`d6b1ac1c97c43e5ade74cf26ae6e37357eaaf664f51b13617ac76e588978bd22`) |
 
 ### Next steps
 
@@ -386,7 +386,33 @@ If the project were continued, the order the appendix suggests is accounts and a
 
 | Member | Task this round | Status |
 | --- | --- | --- |
-| Wang Chenxu | Apply the review: contract case for a malformed identifier, rendering assertions, record closure | In review as #42 |
+| Wang Chenxu | Apply the review: contract case for a malformed identifier, rendering assertions, record closure | Merged as #42 (`25d58bf`) and released as `v1.1.5` |
+
+### Tool-chain state
+
+| Part | Status |
+| --- | --- |
+| Tests | 72 tests: 7 shared, 22 service, 22 client, 21 integration (11 contract, 10 end-to-end) |
+
+## 2026-12-08, fourth entry
+
+### What happened
+
+- A review of the submitted `v1.1.5` found no technical problem and raised two factual slips in the
+  documents, both corrected here. The submission note had said that the bytes of a local build match
+  the published files while their SHA-256 differs; a local build produces files of the same size but
+  not the same digest, and the note now says so. The record still showed the #42 review row as `In
+  review` although the pull request was merged as `25d58bf` and released as `v1.1.5`; the row and the
+  release entry now state both, together with the two published hashes.
+- Nothing in the code, the tests or the report changed: the gate still runs 72 tests, and the report
+  still describes the same build. The submission tag moves to `v1.1.6`, cut on the merge commit of
+  this documentation change, so that the tag a reader checks out carries the corrected record.
+
+### Task assignment
+
+| Member | Task this round | Status |
+| --- | --- | --- |
+| Wang Chenxu | Correct the two factual slips and move the submission tag to `v1.1.6` | In review as #43 |
 
 ### Tool-chain state
 
